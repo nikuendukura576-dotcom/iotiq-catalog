@@ -8,10 +8,10 @@ import rateLimit from '@fastify/rate-limit';
 import sharp from 'sharp';
 import QRCode from 'qrcode';
 import { z } from 'zod';
-import { readFile, rename, rm, stat } from 'node:fs/promises';
+import { readFile, rename, rm, stat, mkdir } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { join, normalize, extname } from 'node:path';
+import { join, normalize, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.mjs';
 import { authApi, hashPassword, newTotpSecret, base32, otpauthUrl, writeUserSecrets, checkTotp, token } from './auth.mjs';
@@ -50,6 +50,7 @@ const S = {
 
 export async function buildApp(env = process.env) {
   const DATA = env.DATA_DIR || join(ROOT, 'data');
+  await mkdir(DATA, { recursive: true, mode: 0o700 });
   const store = openDb(join(DATA, 'owner.db'), env.DATA_KEY);
   const auth = authApi(store);
   const publicOut = env.PUBLIC_OUT || join(ROOT, 'public-site/dist');
@@ -57,7 +58,7 @@ export async function buildApp(env = process.env) {
   const allow = (env.IP_ALLOWLIST || '').split(',').map((s) => s.trim()).filter(Boolean);
   let building = false, previewCsp = '';
 
-  const app = Fastify({ logger: env.NODE_ENV === 'test' ? false : { level: 'info', redact: ['req.headers.cookie', 'req.headers.authorization'] }, trustProxy: env.TRUST_PROXY || '127.0.0.1', bodyLimit: 64 * 1024 });
+  const app = Fastify({ logger: env.NODE_ENV === 'test' ? false : { level: env.NODE_ENV === 'development' ? 'warn' : 'info', redact: ['req.headers.cookie', 'req.headers.authorization'] }, trustProxy: env.TRUST_PROXY || '127.0.0.1', bodyLimit: 64 * 1024 });
   await app.register(helmet, {
     contentSecurityPolicy: { directives: { defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'"], imgSrc: ["'self'", 'data:'], connectSrc: ["'self'"], fontSrc: ["'self'"], objectSrc: ["'none'"], baseUri: ["'none'"], formAction: ["'self'"], frameAncestors: ["'none'"] } },
     hsts: { maxAge: 63072000, includeSubDomains: true, preload: true }, crossOriginEmbedderPolicy: false,
@@ -103,11 +104,12 @@ export async function buildApp(env = process.env) {
   };
 
   // --- static owner assets, robots, security.txt
-  for (const f of ['admin.css', 'admin.js']) {
-    const body = await readFile(join(HERE, 'public', f));
-    app.get(`/static/${f}`, (req, reply) => reply.type(f.endsWith('.css') ? 'text/css' : 'text/javascript').send(body));
+  const STATIC = { 'admin.css': ['public/admin.css', 'text/css'], 'admin.js': ['public/admin.js', 'text/javascript'], 'logo.png': ['../public-site/src/brand/logo.png', 'image/png'], 'mark.png': ['../public-site/src/brand/mark.png', 'image/png'] };
+  for (const [name, [file, type]] of Object.entries(STATIC)) {
+    const body = await readFile(join(HERE, file));
+    app.get(`/static/${name}`, (req, reply) => reply.type(type).header('Cache-Control', 'private, max-age=3600').send(body));
   }
-  app.get('/favicon.ico', (req, reply) => reply.code(204).send());
+  app.get('/favicon.ico', (req, reply) => reply.redirect('/static/mark.png', 301));
   app.get('/robots.txt', (req, reply) => reply.type('text/plain').send('User-agent: *\nDisallow: /\n'));
   app.get('/.well-known/security.txt', (req, reply) => reply.type('text/plain').send(`Contact: ${env.PUBLIC_BASE_URL || 'https://catalog.iotiq.co.in'}/contact/\nExpires: ${new Date(Date.now() + 330 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z')}\n`));
 
@@ -140,17 +142,17 @@ export async function buildApp(env = process.env) {
     const ps = store.all('product');
     return html(reply, V.dashboard(req.s.csrf, { products: ps.length, published: ps.filter((p) => p.published).length, categories: store.all('category').length, lastPublish: store.meta('lastPublish'), warnings: warnings() }, req.query.m));
   });
-  const runBuild = async (outDir, base) => {
+  const runBuild = async (outDir) => {
     if (building) throw Object.assign(new Error('busy'), { statusCode: 409 });
     building = true;
     try {
       const data = store.snapshot();
       if (env.PUBLIC_BASE_URL) data.site.baseUrl = env.PUBLIC_BASE_URL.replace(/\/$/, '');
-      return await build({ data, readMedia: async (n) => store.getMedia(n), outDir, base, cacheDir });
+      return await build({ data, readMedia: async (n) => store.getMedia(n), outDir, cacheDir });
     } finally { building = false; }
   };
   app.post('/preview', { preHandler: guard }, async (req, reply) => {
-    previewCsp = (await runBuild(previewOut, '/preview/')).csp;
+    previewCsp = (await runBuild(previewOut)).csp;
     store.audit(req.s.user_id, ip(req), 'preview');
     return reply.redirect('/preview/', 303);
   });
@@ -158,15 +160,16 @@ export async function buildApp(env = process.env) {
     let p = '/' + (req.params['*'] || '');
     if (p.endsWith('/')) p += 'index.html';
     const file = normalize(join(previewOut, p));
-    if (!file.startsWith(previewOut + '/')) return reply.code(404).send('Not found');
+    if (!file.startsWith(previewOut + sep)) return reply.code(404).send('Not found');
     const st = await stat(file).catch(() => null);
     if (!st?.isFile()) return previewCsp ? reply.code(404).type('text/plain').send('Not found') : html(reply, V.page('Preview', '<p>No preview yet. Use "Build preview" on the <a href="/">dashboard</a>.</p>', { csrf: req.s.csrf }));
     if (previewCsp) reply.header('Content-Security-Policy', previewCsp.replace("form-action 'none'", "form-action 'self'"));
     return reply.type(TYPES[extname(file)] || 'application/octet-stream').send(await readFile(file));
   });
-  app.post('/publish', { preHandler: guard }, async (req, reply) => {
+  // Build the live site into a temp dir, swap it in atomically, optionally push to the CDN.
+  const publish = async (log = app.log) => {
     const next = `${publicOut}.next`, prev = `${publicOut}.prev`;
-    const r = await runBuild(next, '/');
+    const r = await runBuild(next);
     await rm(prev, { recursive: true, force: true });
     await rename(publicOut, prev).catch(() => {});
     await rename(next, publicOut);
@@ -174,9 +177,13 @@ export async function buildApp(env = process.env) {
     let msg = `Published ${r.pages} pages.`;
     if (env.PUBLISH_DEPLOY === 'true') {
       try { await new Promise((ok, no) => execFile(join(ROOT, 'scripts/deploy.sh'), ['public', publicOut], { timeout: 300000 }, (e) => (e ? no(e) : ok()))); msg += ' Deployed to CDN.'; }
-      catch (e) { req.log.error({ err: e.message }, 'deploy failed'); msg += ' CDN deploy FAILED: check server logs.'; }
+      catch (e) { log.error({ err: e.message }, 'deploy failed'); msg += ' CDN deploy FAILED: check server logs.'; }
     }
     store.meta('lastPublish', new Date().toISOString());
+    return msg;
+  };
+  app.post('/publish', { preHandler: guard }, async (req, reply) => {
+    const msg = await publish(req.log);
     store.audit(req.s.user_id, ip(req), 'publish', msg);
     return reply.redirect(`/?m=${encodeURIComponent(msg)}`, 303);
   });
@@ -325,7 +332,7 @@ export async function buildApp(env = process.env) {
 
   setInterval(() => auth.purge(), 60000).unref();
   app.addHook('onClose', async () => store.db.close());
-  return { app, store };
+  return { app, store, publish };
 }
 
 // Magic-byte check. SVG and anything else is refused.
@@ -349,7 +356,10 @@ function checkGlb(b) {
 
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { app, store } = await buildApp();
-  if (!store.db.prepare('SELECT 1 FROM users').get()) { console.error('No owner account. Run: npm run setup-owner'); process.exit(1); }
-  await app.listen({ port: +(process.env.PORT || 3100), host: process.env.BIND || '127.0.0.1' });
+  try { process.loadEnvFile(); } catch { /* no .env: production reads the systemd EnvironmentFile */ }
+  try {
+    const { app, store } = await buildApp();
+    if (!store.db.prepare('SELECT 1 FROM users').get()) throw new Error('No owner account yet. Run: npm run setup-owner   (or npm run dev for local use)');
+    await app.listen({ port: +(process.env.PORT || 3100), host: process.env.BIND || '127.0.0.1' });
+  } catch (e) { console.error(e.message); process.exit(1); }
 }

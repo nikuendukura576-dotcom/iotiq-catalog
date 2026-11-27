@@ -1,7 +1,8 @@
 // Original pixel art for IOTIQ, drawn as crisp SVG rects from character grids.
+// IOTIQ palette (green, gold, ivory, cream) plus shades of it; red only for alerts.
 const PAL = {
-  k: '#15123B', o: '#F47B20', t: '#2BB3A6', p: '#5A3FA0', c: '#F2E7CB', y: '#F7C948',
-  w: '#FFFFFF', g: '#C9A24A', r: '#D9433B', b: '#121218', s: '#8A8FA0', d: '#2E2A6B', l: '#7FE0D6',
+  k: '#11271C', o: '#C39C67', t: '#3E7A5A', p: '#24513A', c: '#F4EFE2', y: '#E8C77E',
+  w: '#FFFFFF', g: '#C39C67', r: '#B3261E', b: '#121815', s: '#8C8F86', d: '#0B1A13', l: '#E2C48F',
 };
 
 // rows: array of strings; '.' = transparent. Run-length merges cells into wider rects.
@@ -20,23 +21,6 @@ export function svg(rows, { label = '', cls = '', size } = {}) {
   const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"';
   const dims = size ? ` width="${size * w}" height="${size * h}"` : '';
   return `<svg class="px ${cls}" viewBox="0 0 ${w} ${h}"${dims} shape-rendering="crispEdges" ${a11y}>${rects}</svg>`;
-}
-
-const GLYPH = {
-  I: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '#####'],
-  O: ['.###.', '#...#', '#.#.#', '#.#.#', '#...#', '#...#', '.###.'],
-  T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
-  Q: ['.###.', '#...#', '#...#', '#...#', '#.#.#', '#..#.', '.##.#'],
-};
-export function logo() {
-  const word = 'IOTIQ', rows = Array.from({ length: 9 }, () => '');
-  rows[0] = '........t'; // signal dot and arc above the O, IOTIQ symbol style
-  for (const [i, ch] of [...word].entries()) {
-    const col = ch === 'O' ? 't' : 'c';
-    for (let y = 0; y < 7; y++) rows[y + 2] += GLYPH[ch][y].replaceAll('#', col) + (i < 4 ? '.' : '');
-  }
-  rows[1] = '.......t.t';
-  return svg(rows, { label: 'IOTIQ', cls: 'logo' });
 }
 
 export const SPRITES = {

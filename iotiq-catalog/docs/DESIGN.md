@@ -1,24 +1,28 @@
 # Stage 1: Design (UX/UI)
 
-Theme taken from the retro pixel-web reference. Nothing copied: no "Netscape" name, no browser logos, no dog. IOTIQ has its own pixel logo (the O carries a signal dot, like the IOTIQ symbol), an original mascot "Qbit" (a small pixel robot), an original pixel touch-panel hero, pixel rooms and an icon set. All of it is drawn in code (`public-site/src/pixel.mjs`).
+Layout and retro window style taken from the pixel-web reference. Nothing copied: no "Netscape" name, no browser logos, no dog. IOTIQ uses its real logo, an original mascot "Qbit" (a small pixel robot), an original pixel touch-panel hero, pixel rooms and an icon set. All of it is drawn in code (`public-site/src/pixel.mjs`).
 
 ## Design system
 
+Palette is the IOTIQ brand palette (owner instruction), with two derived shades for depth and accessible text:
+
 | Token | Value | Use |
 |---|---|---|
-| Navy | #15123B | page background (faint 24 px pixel grid), text on light bands |
-| Orange | #F47B20 | title "IOTIQ", focus ring, About band, slider, active nav |
-| Teal | #2BB3A6 | title "CATALOG", primary buttons, Featured band (halftone dots), feature bullets |
-| Purple | #5A3FA0 | window title bars, footer band, starburst |
-| Cream | #F2E7CB | window bodies, Categories band, text on dark |
-| Dark orange | #9C3D00 | outline buttons on cream (AA contrast) |
+| Forest green | #11271C | page background (faint pixel grid), window title bars, text on light bands |
+| Premium gold | #C39C67 | "IOTIQ" in the hero, buttons, About band, links on dark, focus ring, 3D glow |
+| Warm ivory | #F4EFE2 | "CATALOG" in the hero, window bodies, Categories band, text on dark |
+| Soft cream | #F1EDE1 | Featured Products band (green halftone dots), owner site background |
+| Deep green (derived) | #1B3A2A | footer band, 3D stage, badges |
+| Dark gold (derived) | #7A5A2E | outline buttons and text on ivory (AA contrast) |
+
+The IOTIQ logo (supplied file) is used in the header, footer, owner site, favicon/touch icon (O-mark on forest green) and the social-share card.
 
 - **Type:** headings use Press Start 2P (chunky pixel); body uses VT323 at 22 px (pixel mono). Both are self-hosted, Latin-subset woff2 (8.6 KB + 13.4 KB), preloaded, `font-display: optional` (no layout shift). No Google Fonts requests.
-- **Window card:** 2 px navy border, hard 6 px offset shadow (no blur), purple title bar with three square boxes (decorative, hidden from screen readers), cream body.
-- **Buttons:** pixel font, uppercase, 2 px border, hard 4 px shadow; press moves 2 px. Solid = teal; outline = orange (dark orange inside windows).
-- **Bands:** full-width orange → cream → teal → purple, in the reference's rhythm. Spacing scale 0.5 / 1 / 1.5 / 2.5 rem.
+- **Window card:** 2 px forest-green border, hard 6 px offset shadow (no blur), forest-green title bar with a gold rule with three square boxes (decorative, hidden from screen readers), ivory body.
+- **Buttons:** pixel font, uppercase, 2 px border, hard 4 px shadow; press moves 2 px. Solid = gold; outline = gold (dark gold inside windows).
+- **Bands:** full-width gold → ivory → cream → deep green, in the reference's rhythm. Spacing scale 0.5 / 1 / 1.5 / 2.5 rem.
 - **Pixel art:** every pixel image uses `image-rendering: pixelated`. Large art ships as tiny PNGs (hero 44×40 px) scaled up crisply; icons are inline crisp-edge SVG.
-- **Accessibility:** WCAG AA contrast (Lighthouse a11y 100), 3 px orange focus ring, skip link, one H1 per page, reduced motion respected, all controls reachable by keyboard.
+- **Accessibility:** WCAG AA contrast (Lighthouse a11y 100), 3 px gold focus ring (green on light areas), skip link, one H1 per page, reduced motion respected, all controls reachable by keyboard.
 
 ## Layouts (mobile-first)
 
@@ -32,7 +36,7 @@ Screenshots of the built site are in `docs/layouts/` (home, category, product, o
 
 One Three.js module builds every model from `model.preset` + parameters in seed.json (18 presets: panel, box, cube, puck, meter, phone, handheld, curtain, tank, gatemotor, lock, screen, camera, button, siren, contact, barrier, rail). Toon shading with 3 hard steps, rendered at 1/3 resolution and scaled up pixelated. Every part has an explode vector.
 
-The before/after renders one room twice, split by the slider. Left: dim, flat light, product missing, a red "!" where the trouble is. Right: warm light, product in place with a teal glow ring. The pixel fallback uses the same rooms and anchors. Captions show no statistics.
+The before/after renders one room twice, split by the slider. Left: dim, flat light, product missing, a red "!" where the trouble is. Right: warm light, product in place with a gold glow ring. The pixel fallback uses the same rooms and anchors. Captions show no statistics.
 
 | Room | Before | After | Spot | Products |
 |---|---|---|---|---|

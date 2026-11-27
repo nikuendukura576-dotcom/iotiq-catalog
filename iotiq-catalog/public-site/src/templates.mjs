@@ -1,5 +1,5 @@
 // The one set of templates for the public site. Pure functions: data in, HTML out.
-import { svg, logo, SPRITES } from './pixel.mjs';
+import { svg, SPRITES } from './pixel.mjs';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -38,16 +38,16 @@ function layout(ctx, { title, desc, path, body, crumbs = [], ld = [], ogImage, o
   const trail = [{ name: 'Home', path: '/' }, ...crumbs];
   const ldAll = [ctx.orgLd, ...(crumbs.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: site.baseUrl + c.path })) }] : []), ...ld];
   const nav = [['Home', '/'], ['About', '/about/'], ['Categories', '/categories/'], ['Contact', '/contact/']];
-  const og = ogImage || a.og;
+  const og = ctx.abs(ogImage || a.og);
   return `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(url)}">
-<meta property="og:type" content="${ogType}"><meta property="og:site_name" content="IOTIQ CATALOG"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(site.baseUrl + og)}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#15123B"><link rel="icon" href="${base}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
+<meta property="og:type" content="${ogType}"><meta property="og:site_name" content="IOTIQ CATALOG"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(og)}"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#11271C"><link rel="icon" href="${base}favicon.png" type="image/png"><link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="preload" href="${a.fontDisplay}" as="font" type="font/woff2" crossorigin><link rel="preload" href="${a.fontBody}" as="font" type="font/woff2" crossorigin>
 <style>${a.css}</style><script type="module" src="${a.mainJs}"></script>
 ${ldAll.map((o) => `<script type="application/ld+json">${json(o)}</script>`).join('')}
 </head><body><a class="skip" href="#main">Skip to content</a>
-<header class="hdr"><div class="wrap"><a class="brand" href="${base}">${logo()}<span>CATALOG</span></a>
+<header class="hdr"><div class="wrap"><a class="brand" href="${base}"><img class="logo" src="${a.logo}" width="180" height="39" alt="IOTIQ"><span>CATALOG</span></a>
 <nav class="nav" aria-label="Main"><ul>${nav.map(([n, p]) => `<li><a href="${base}${p.slice(1)}"${active === p ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul></nav>
 <a class="btn btn-enter" href="${base}categories/">Enter</a></div></header>
 <main id="main">${crumbs.length ? `<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>${trail.map((c, i) => `<li>${i === trail.length - 1 ? `<span aria-current="page">${esc(c.name)}</span>` : `<a href="${base}${c.path.slice(1)}">${esc(c.name)}</a>`}</li>`).join('')}</ol></nav>` : ''}${body}</main>
@@ -58,7 +58,7 @@ function footer({ site, a, base, pages }) {
   const c = site.contact;
   const legal = pages.filter((p) => p.legal);
   return `<footer class="ftr"><div class="wrap">
-<div><h2>Contact</h2><address><p><a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(c.phone)}</a><br><a href="https://${esc(c.web.replace(/^https?:\/\//, ''))}" rel="noopener">${esc(c.web)}</a></p></address></div>
+<div><img class="flogo" src="${a.logo}" width="180" height="39" alt="IOTIQ" loading="lazy"><h2>Contact</h2><address><p><a href="tel:${esc(c.phone.replace(/\s/g, ''))}">${esc(c.phone)}</a><br><a href="https://${esc(c.web.replace(/^https?:\/\//, ''))}" rel="noopener">${esc(c.web)}</a></p></address></div>
 <div><h2>${esc(c.zoneLabel)}</h2><address><p>${esc(c.address)}</p></address></div>
 <div><h2>Legal</h2><ul>${legal.map((p) => `<li><a href="${base}${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul></div>
 <img class="mascot pxi" src="${a.mascot}" width="112" height="128" alt="Qbit, the IOTIQ pixel robot mascot" loading="lazy"></div>
@@ -81,13 +81,13 @@ export function home(ctx) {
 <p class="badge-best">Best experienced<br>in a smart home</p></div>
 <img class="hero-art pxi" src="${a.hero}" width="528" height="480" alt="Pixel art of an IOTIQ smart touch panel" fetchpriority="high"></div>
 <nav class="side" aria-label="Quick links"><a href="${base}">${svg(SPRITES.house)}HOME</a><a href="${base}about/">${svg(SPRITES.page)}ABOUT</a><a href="${base}categories/">${svg(SPRITES.box)}PRODUCTS</a><a href="${base}contact/">${svg(SPRITES.mail)}CONTACT</a></nav></section>
-<section class="band band-orange" aria-labelledby="about-t"><div class="wrap about">${svg(SPRITES.smiley, { cls: 'smile' })}
+<section class="band band-gold" aria-labelledby="about-t"><div class="wrap about">${svg(SPRITES.smiley, { cls: 'smile' })}
 <div><h2 id="about-t">Hello!</h2><p>${esc(site.intro)}</p><p>${esc(site.history)}</p></div>
 <ul class="badges">${site.badges.map((b, i) => `<li>${svg(badgeIcon[i % 4])}${esc(b)}</li>`).join('')}</ul></div></section>
-<section class="band band-cream" aria-labelledby="cats-t"><div class="wrap"><h2 id="cats-t">Categories</h2><div class="grid">
+<section class="band band-ivory" aria-labelledby="cats-t"><div class="wrap"><h2 id="cats-t">Categories</h2><div class="grid">
 ${cats.map((c, i) => win(c.name, `${svg(catIcon[i % 4])}<p>${esc(c.products.slice(0, 4).map((p) => p.name).join(' · '))}${c.products.length > 4 ? ' and more' : ''}</p><a class="more" href="${base}categories/${c.slug}/">Open ${esc(c.name)} →</a>`, { tag: 'h3', cls: 'cat-card', id: `cat-${c.slug}` })).join('')}
 </div></div></section>
-<section class="band band-teal" aria-labelledby="feat-t"><div class="wrap"><h2 id="feat-t" class="vh">Featured products</h2><div class="featured">
+<section class="band band-cream" aria-labelledby="feat-t"><div class="wrap"><h2 id="feat-t" class="vh">Featured products</h2><div class="featured">
 ${cats.map((c) => win(`Featured Products: ${c.name}`, thumbs(ctx, c.products) + extraLinks(ctx, c), { tag: 'h3', id: `feat-${c.slug}` })).join('')}
 </div></div></section>`;
   return layout(ctx, { title: 'IOTIQ CATALOG | Smart Home & Building Automation', desc: clip(`IOTIQ CATALOG: smart touch panels, retrofits, curtains, water and gate automation, smart locks, security sensors and KNX. ${site.tagline}`, 155), path: '/', body, active: '/' });
@@ -141,7 +141,7 @@ ${p.variants.length ? win('Variants', `<ul class="variants">${p.variants.map((v)
 ${win('Related products', thumbs(ctx, related) + `<div class="ctas"><a class="btn btn-solid call" href="tel:${esc(site.contact.phone.replace(/\s/g, ''))}">Call us: ${esc(site.contact.phone)}</a></div>`, { id: 'related' })}
 </div><script type="application/json" id="cfg">${json(cfg)}</script>`;
   const desc = clip(`${p.name} by IOTIQ: ${p.features.join(', ')}. ${p.benefits[0]}.`, 155);
-  const prodLd = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: desc, brand: { '@type': 'Brand', name: 'IOTIQ' }, category: c.name, url: `${site.baseUrl}/products/${p.slug}/`, ...(img ? { image: site.baseUrl + img.webp640 } : {}) };
+  const prodLd = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: desc, brand: { '@type': 'Brand', name: 'IOTIQ' }, category: c.name, url: `${site.baseUrl}/products/${p.slug}/`, ...(img ? { image: ctx.abs(img.webp640) } : {}) };
   return layout(ctx, {
     title: pageTitle(p.seoTitle || p.name), desc, path: `/products/${p.slug}/`, body, ld: [prodLd], ogImage: img?.webp640, ogType: 'product', active: '/categories/',
     crumbs: [{ name: 'Categories', path: '/categories/' }, { name: c.name, path: `/categories/${c.slug}/` }, { name: p.name, path: `/products/${p.slug}/` }],

@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { build, dirMedia } from '../public-site/build.mjs';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const seed = JSON.parse(await readFile(join(ROOT, 'seed.json'), 'utf8'));
 const BASE = seed.site.baseUrl, reBase = BASE.replace(/[.]/g, '\\.').replace(/\//g, '\\/');
 let out, files, report;
@@ -44,16 +45,20 @@ test('touch panels list all 8 module variants', async () => {
   for (const l of ['2 Module', '3 Module', '4 Module', '6 Module, 8 Switch', '8 Module', '12 Module', '16 Module', '18 Module']) assert.ok(h.includes(`>${l}</a>`), l);
 });
 
-test('zero broken internal links or assets', async () => {
+test('zero broken internal links or assets; all internal URLs are relative (site works from any folder)', async () => {
   const set = new Set(files);
   const broken = [];
   for (const f of files.filter((x) => x.endsWith('.html'))) {
     const h = await readFile(join(out, f), 'utf8');
-    for (const [, u] of h.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
-      const target = u.endsWith('/') ? `${u}index.html` : u;
-      if (!set.has(target)) broken.push(`${f} -> ${u}`);
+    const urls = [...h.matchAll(/(?:href|src)="([^"#]+)"/g)].map((m) => m[1]);
+    for (const [, s] of h.matchAll(/srcset="([^"]+)"/g)) for (const part of s.split(',')) urls.push(part.trim().split(' ')[0]);
+    for (const u of urls) {
+      if (/^(https?:|tel:|mailto:)/.test(u)) continue;
+      if (f !== '/404.html' && u.startsWith('/')) broken.push(`${f}: root-absolute ${u}`);
+      let target = new URL(u, `http://site${f}`).pathname;
+      if (target.endsWith('/')) target += 'index.html';
+      if (!set.has(decodeURIComponent(target))) broken.push(`${f} -> ${u}`);
     }
-    for (const [, s] of h.matchAll(/srcset="([^"]+)"/g)) for (const part of s.split(',')) { const u = part.trim().split(' ')[0]; if (!set.has(u)) broken.push(`${f} -> ${u}`); }
   }
   assert.deepEqual(broken, []);
 });
@@ -109,10 +114,12 @@ test('security headers: strict CSP without unsafe-inline/eval; inline style matc
   assert.match(h, /script-src 'self'/);
   assert.doesNotMatch(h, /unsafe-inline|unsafe-eval/);
   assert.match(h, /Strict-Transport-Security: max-age=63072000; includeSubDomains; preload/);
-  const page = await html('');
   const { createHash } = await import('node:crypto');
-  const css = page.match(/<style>(.*?)<\/style>/s)[1];
-  assert.ok(h.includes(createHash('sha256').update(css).digest('base64')));
+  for (const p of ['', 'about', 'products/smart-locks']) { // one inline-CSS hash per folder depth
+    const css = (await html(p)).match(/<style>(.*?)<\/style>/s)[1];
+    assert.ok(h.includes(createHash('sha256').update(css).digest('base64')), p);
+  }
+  const page = await html('');
   assert.equal((page.match(/<script(?! type="application\/(?:ld\+)?json")[^>]*>/g) || []).every((s) => /src="/.test(s)), true, 'no inline executable scripts');
   assert.doesNotMatch(page, / style="/, 'no inline style attributes');
 });

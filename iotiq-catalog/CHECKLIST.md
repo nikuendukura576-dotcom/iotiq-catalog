@@ -65,6 +65,23 @@ Environment: Linux sandbox, Node 22.23, Chrome 153 (headless, SwiftShader WebGL)
 | knip unused code / dependencies | FAIL (11 unused exports) | PASS | PASS (0 findings) |
 | TTFB < 100 ms from CDN, HTTP/3, Brotli at edge, TLS 1.3 | NOT RUN (infrastructure) | NOT RUN | NOT RUN → go-live item 11 |
 
+## Owner feedback round (R4: issues reported + audit · R5: complete list rerun from scratch)
+
+| Check | R4 | R5 |
+|---|---|---|
+| Site opened from a subfolder / project-root server: images, fonts, category + product links, 3D | FAIL (B17, reported) → fixed | PASS (0 broken of 39/6/11 images, 142 URLs crawled, 0 problems) |
+| One command shows both sites (`npm run dev`), first-run setup in a real terminal | FAIL (B18, B22) → fixed | PASS (both URLs 200; password hidden) |
+| IOTIQ logo in header, footer, favicon, touch icon, OG card, owner site | FAIL (B19) → added | PASS |
+| IOTIQ palette across public site, pixel art, 3D, owner site; WCAG AA contrast | FAIL (B20, B27) → applied | PASS (Lighthouse a11y 100; no old colours left) |
+| Windows-safe paths | FAIL (B21) → fixed | PASS (code review; Windows itself NOT RUN in sandbox) |
+| Production install can Publish | FAIL (B23) → fixed | PASS (54 pages published) |
+| Clean `npm ci`, build, 31 automated tests, npm audit, knip, jscpd | n/a | PASS (0 vulnerabilities, 0 unused, 0 clones) |
+| Browser suite (widths 360–1920, 3D on all 39, explode, slider, hotspots, keyboard, reduced motion, WebGL off) | n/a | PASS |
+| Owner e2e in a real browser (login + TOTP, edit, publish, public change, preview) | n/a | PASS |
+| Lighthouse mobile + desktop on Home and 3 products | n/a | PASS: 100/100/100/100 on all 8 runs |
+
+**Open defects: 0.**
+
 ## Go-live list (runs only after owner approval)
 
 1. Approve the domain for the public catalog (default `catalog.iotiq.co.in`; www.iotiq.co.in is the existing site).

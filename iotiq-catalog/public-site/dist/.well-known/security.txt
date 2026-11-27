@@ -1,5 +1,5 @@
 Contact: https://catalog.iotiq.co.in/contact/
 Contact: tel:+918984684689
-Expires: 2027-10-23T12:19:23Z
+Expires: 2027-10-23T13:04:02Z
 Preferred-Languages: en
 Canonical: https://catalog.iotiq.co.in/.well-known/security.txt

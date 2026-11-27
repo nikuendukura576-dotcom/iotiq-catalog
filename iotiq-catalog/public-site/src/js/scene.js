@@ -28,7 +28,8 @@ function part(g, c, p, e = [0, 0, 0], glow = false, r = [0, 0, 0]) {
   return m;
 }
 const X90 = [Math.PI / 2, 0, 0], Z90 = [0, 0, Math.PI / 2];
-const TEAL = '#2BB3A6', DARK = '#121218';
+// IOTIQ palette: gold glow on forest green, ivory and cream rooms.
+const GOLD = '#C39C67', DARK = '#121815';
 
 const PRESETS = {
   panel(m) {
@@ -38,7 +39,7 @@ const PRESETS = {
     const sock = m.sockets || 0, keyW = W - sock * 0.55, rows = m.vertical ? Math.ceil(m.keys) : m.rows || 1, per = Math.ceil(m.keys / rows);
     for (let i = 0; i < m.keys; i++) {
       const r = Math.floor(i / per), c = i % per;
-      out.push(part(B(0.12, 0.12, 0.04), TEAL, [-W / 2 + 0.15 + (c + 0.5) * (keyW - 0.3) / per, H / 2 - 0.2 - (r + 0.5) * (H - 0.4) / rows, 0.12], [0, 0, 0.9], true));
+      out.push(part(B(0.12, 0.12, 0.04), GOLD, [-W / 2 + 0.15 + (c + 0.5) * (keyW - 0.3) / per, H / 2 - 0.2 - (r + 0.5) * (H - 0.4) / rows, 0.12], [0, 0, 0.9], true));
     }
     for (let s = 0; s < sock; s++) out.push(part(C(0.2, 0.06), '#e8e8e8', [W / 2 - 0.32 - s * 0.5, 0, 0.12], [0, 0, 1.1], false, X90));
     return out;
@@ -46,46 +47,46 @@ const PRESETS = {
   box: (m) => [
     part(B(m.w, m.h * 0.7, m.d), m.color, [0, -m.h * 0.15, 0]),
     part(B(m.w, m.h * 0.3, m.d), '#b8bcc6', [0, m.h * 0.35, 0], [0, 0.8, 0]),
-    ...Array.from({ length: m.leds }, (_, i) => part(S(0.05), TEAL, [-m.w / 2 + 0.2 + i * 0.15, -m.h * 0.35, m.d / 2], [0, 0, 0.6], true)),
+    ...Array.from({ length: m.leds }, (_, i) => part(S(0.05), GOLD, [-m.w / 2 + 0.2 + i * 0.15, -m.h * 0.35, m.d / 2], [0, 0, 0.6], true)),
   ],
   cube: (m) => [part(B(0.9, 0.9, 0.9), m.color, [0, 0, 0]), part(S(0.28), '#3a3a44', [0, 0, 0.42], [0, 0, 0.9]), part(B(0.3, 0.15, 0.4), '#9aa0a8', [0, 0.52, 0], [0, 0.8, 0])],
   puck: (m) => (m.tall
     ? [part(B(0.55, 1.4, 0.35), m.color, [0, 0, 0]), part(S(0.06), '#D9433B', [0, -0.5, 0.18], [0, 0, 0.6], true), part(B(0.5, 1.3, 0.05), '#d8d8d4', [0, 0, -0.2], [0, 0, -0.7])]
     : [part(C(1, 0.25, 24), m.color, [0, 0, 0]), part(S(0.3), '#d8d8d4', [0, -0.2, 0], [0, -0.8, 0]), part(C(0.8, 0.08, 24), '#b8bcc6', [0, 0.17, 0], [0, 0.8, 0])]),
   meter: (m) => [
-    part(B(1.6, 1.2, 0.7), m.color, [0, 0, 0]), part(B(0.8, 0.35, 0.05), '#9be37a', [-0.2, 0.2, 0.36], [0, 0, 0.7], true),
+    part(B(1.6, 1.2, 0.7), m.color, [0, 0, 0]), part(B(0.8, 0.35, 0.05), '#E2C48F', [-0.2, 0.2, 0.36], [0, 0, 0.7], true),
     ...Array.from({ length: 6 }, (_, i) => part(B(0.14, 0.14, 0.14), '#5b606b', [-0.6 + i * 0.24, -0.5, 0.3], [0, -0.6, 0])),
     part(B(1.6, 0.15, 0.2), '#8a8fa0', [0, 0, -0.42], [0, 0, -0.8]),
   ],
-  phone: (m) => [part(B(0.9, 1.8, 0.1), m.color, [0, 0, 0]), part(B(0.8, 1.6, 0.02), TEAL, [0, 0, 0.06], [0, 0, 0.5], true), part(S(0.03), DARK, [0, 0.85, 0.07], [0, 0.3, 0.6])],
+  phone: (m) => [part(B(0.9, 1.8, 0.1), m.color, [0, 0, 0]), part(B(0.8, 1.6, 0.02), GOLD, [0, 0, 0.06], [0, 0, 0.5], true), part(S(0.03), DARK, [0, 0.85, 0.07], [0, 0.3, 0.6])],
   handheld: (m) => [
     part(B(0.6, 2, 0.25), m.color, [0, 0, 0]),
     ...Array.from({ length: m.buttons }, (_, i) => part(C(0.12, 0.06), i === m.buttons - 1 ? '#D9433B' : '#2a2a33', [0, 0.7 - i * 0.35, 0.15], [0, 0, 0.6 + i * 0.1], i === m.buttons - 1, X90)),
   ],
   curtain: (m) => [
     part(B(3, 0.12, 0.15), '#d8d8d4', [0, 1.2, 0], [0, 0.6, 0]), part(C(0.12, 0.8), m.color, [1.6, 0.8, 0], [0.8, 0, 0]),
-    ...Array.from({ length: 8 }, (_, i) => part(B(0.32, 2, 0.05), '#C9A24A', [-1.3 + i * 0.34, 0.1, i % 2 ? 0.06 : -0.06], [(i - 3.5) * 0.15, 0, 0])),
+    ...Array.from({ length: 8 }, (_, i) => part(B(0.32, 2, 0.05), '#C39C67', [-1.3 + i * 0.34, 0.1, i % 2 ? 0.06 : -0.06], [(i - 3.5) * 0.15, 0, 0])),
   ],
-  tank: (m) => [part(C(0.8, 1.6, 20), m.color, [0, 0, 0]), part(C(0.85, 0.1, 20), '#7fb7e6', [0, 0.85, 0], [0, 0.8, 0]), part(C(0.06, 1.5), '#8a8fa0', [1, 0, 0], [0.6, 0, 0]), part(B(0.6, 0.8, 0.2), '#f2f2ee', [0, 0, 0.95], [0, 0, 1]), part(B(0.45, 0.3, 0.02), TEAL, [0, 0.1, 1.06], [0, 0, 1.3], true)],
+  tank: (m) => [part(C(0.8, 1.6, 20), m.color, [0, 0, 0]), part(C(0.85, 0.1, 20), '#7fb7e6', [0, 0.85, 0], [0, 0.8, 0]), part(C(0.06, 1.5), '#8a8fa0', [1, 0, 0], [0.6, 0, 0]), part(B(0.6, 0.8, 0.2), '#f2f2ee', [0, 0, 0.95], [0, 0, 1]), part(B(0.45, 0.3, 0.02), GOLD, [0, 0.1, 1.06], [0, 0, 1.3], true)],
   gatemotor: (m) => [part(B(1, 1.2, 0.8), m.color, [0, 0, 0]), part(B(1.05, 0.3, 0.85), '#5d97c6', [0, 0.75, 0], [0, 0.7, 0]), part(C(0.25, 0.2), '#8a8fa0', [0, -0.3, 0.5], [0, 0, 0.7], false, X90)],
-  lock: (m) => [part(B(0.5, 2, 0.15), m.color, [0, 0, 0]), part(B(0.36, 0.5, 0.03), DARK, [0, 0.5, 0.09], [0, 0, 0.5]), part(B(0.9, 0.15, 0.15), '#b0b4bc', [0.35, -0.1, 0.18], [0.7, 0, 0.3]), part(B(0.4, 1.4, 0.4), '#5b606b', [0, 0, -0.3], [0, 0, -0.8]), part(S(0.08), TEAL, [0, 0.1, 0.1], [0, 0, 0.6], true)],
+  lock: (m) => [part(B(0.5, 2, 0.15), m.color, [0, 0, 0]), part(B(0.36, 0.5, 0.03), DARK, [0, 0.5, 0.09], [0, 0, 0.5]), part(B(0.9, 0.15, 0.15), '#b0b4bc', [0.35, -0.1, 0.18], [0.7, 0, 0.3]), part(B(0.4, 1.4, 0.4), '#5b606b', [0, 0, -0.3], [0, 0, -0.8]), part(S(0.08), GOLD, [0, 0.1, 0.1], [0, 0, 0.6], true)],
   screen: (m) => {
     const [w, h] = m.wide ? [1.8, 1.2] : [0.7, 1.5];
-    return [part(B(w, h, 0.12), m.color, [0, 0, 0]), part(B(w * 0.85, h * (m.wide ? 0.75 : 0.55), 0.02), m.glow || '#4cc9f0', [0, m.wide ? 0 : 0.2, 0.07], [0, 0, 0.5], true), part(B(w * 0.8, h * 0.8, 0.3), '#5b606b', [0, 0, -0.22], [0, 0, -0.7])];
+    return [part(B(w, h, 0.12), m.color, [0, 0, 0]), part(B(w * 0.85, h * (m.wide ? 0.75 : 0.55), 0.02), m.glow || '#E2C48F', [0, m.wide ? 0 : 0.2, 0.07], [0, 0, 0.5], true), part(B(w * 0.8, h * 0.8, 0.3), '#5b606b', [0, 0, -0.22], [0, 0, -0.7])];
   },
   camera: (m) => [part(C(0.45, 0.12, 20), m.color, [-0.7, 0.4, 0], [-0.4, 0.4, 0]), part(S(0.35), '#2a2a33', [-0.7, 0.2, 0], [-0.4, -0.3, 0]), part(C(0.25, 0.9), m.color, [0.6, 0, 0], [0.6, 0, 0], false, Z90), part(S(0.12), '#1d1d22', [0.15, 0, 0], [0.2, 0, 0.5])],
   button: (m) => [part(B(1, 1, 0.25), m.color, [0, 0, 0], [0, 0, -0.4], false, [0, 0, Math.PI / 4]), part(C(0.32, 0.1, 20), '#D9433B', [0, 0, 0.16], [0, 0, 0.7], true, X90)],
   siren: (m) => [part(B(1.4, 1.4, 0.3), m.color, [0, 0, 0]), ...Array.from({ length: 5 }, (_, i) => part(B(1, 0.06, 0.04), '#3a3a44', [0, -0.4 + i * 0.2, 0.17], [0, 0, 0.5])), part(B(1.2, 1.2, 0.1), '#5b606b', [0, 0, -0.2], [0, 0, -0.7])],
-  contact: (m) => [part(B(0.25, 1, 0.2), m.color, [-0.3, 0, 0], [-0.8, 0, 0]), part(B(0.35, 1.2, 0.25), m.color, [0.1, 0, 0], [0.6, 0, 0]), part(S(0.05), TEAL, [0.1, 0.4, 0.13], [0.6, 0, 0.4], true)],
+  contact: (m) => [part(B(0.25, 1, 0.2), m.color, [-0.3, 0, 0], [-0.8, 0, 0]), part(B(0.35, 1.2, 0.25), m.color, [0.1, 0, 0], [0.6, 0, 0]), part(S(0.05), GOLD, [0.1, 0.4, 0.13], [0.6, 0, 0.4], true)],
   barrier: (m) => [
-    part(B(0.5, 1.6, 0.5), m.color, [0, 0, 0]), part(B(0.3, 0.6, 0.02), TEAL, [0, 0.2, 0.26], [0, 0, 0.5], true),
+    part(B(0.5, 1.6, 0.5), m.color, [0, 0, 0]), part(B(0.3, 0.6, 0.02), GOLD, [0, 0.2, 0.26], [0, 0, 0.5], true),
     ...Array.from({ length: 6 }, (_, i) => part(B(0.5, 0.12, 0.08), i % 2 ? '#ffffff' : '#D9433B', [0.5 + i * 0.5, 0.6, 0], [0.2, 0.6, 0])),
     part(C(0.05, 1.8), '#5b606b', [-1, 0.1, 0], [-0.8, 0, 0]), part(B(0.35, 0.2, 0.2), '#e9ecf2', [-1, 1.05, 0.1], [-0.8, 0.5, 0]),
   ],
   rail(m) {
     const n = m.units, out = [part(B(n * 0.7 + 0.4, 0.12, 0.05), '#8a8fa0', [0, 0, -0.35], [0, 0, -0.8])];
-    for (let i = 0; i < n; i++) out.push(part(B(0.6, 1.1, 0.6), m.color, [(i - (n - 1) / 2) * 0.7, 0, 0], [(i - (n - 1) / 2) * 0.4, 0, 0.3 + i * 0.1]), part(S(0.05), TEAL, [(i - (n - 1) / 2) * 0.7, 0.35, 0.31], [(i - (n - 1) / 2) * 0.4, 0, 0.8], true));
-    if (m.shield) out.push(part(B(0.6, 0.7, 0.1), TEAL, [0, 0.95, 0.2], [0, 0.6, 0.9], true));
+    for (let i = 0; i < n; i++) out.push(part(B(0.6, 1.1, 0.6), m.color, [(i - (n - 1) / 2) * 0.7, 0, 0], [(i - (n - 1) / 2) * 0.4, 0, 0.3 + i * 0.1]), part(S(0.05), GOLD, [(i - (n - 1) / 2) * 0.7, 0.35, 0.31], [(i - (n - 1) / 2) * 0.4, 0, 0.8], true));
+    if (m.shield) out.push(part(B(0.6, 0.7, 0.1), GOLD, [0, 0.95, 0.2], [0, 0.6, 0.9], true));
     return out;
   },
 };
@@ -111,18 +112,18 @@ function explode(g, t) {
 
 // Room anchors (where a product sits). Same names as SPOTS in pixel.mjs.
 const ANCHOR = { wall: [0.4, 1.5, -2.9, 0], ceiling: [0, 3.55, -1, 0], window: [2, 2.2, -2.85, 0], door: [-0.4, 1.3, -2.85, 0], table: [0.6, 1, 0.8, 0], panel: [-3.85, 1.6, -1, Math.PI / 2], tank: [2.8, 1, -1.6, 0], gate: [0, 1, -2.2, 0], corner: [3.5, 3.3, -2.5, -0.6] };
-const ROOM_COL = { living: ['#F2E7CB', '#C9A24A'], bedroom: ['#E8DFF5', '#C9A24A'], entrance: ['#F2E7CB', '#8A8FA0'], outdoor: ['#9fd8f0', '#8A8FA0'], utility: ['#E9ECF2', '#8A8FA0'] };
+const ROOM_COL = { living: ['#F4EFE2', '#C39C67'], bedroom: ['#F1EDE1', '#C39C67'], entrance: ['#F4EFE2', '#8A8FA0'], outdoor: ['#CFE3D6', '#8A8FA0'], utility: ['#E9ECF2', '#8A8FA0'] };
 
 function buildRoom(type, product, spot) {
   const g = new Group(), [wall, floor] = ROOM_COL[type] || ROOM_COL.living;
   g.add(part(B(8, 0.1, 6), floor, [0, 0, 0]), part(B(8, 4, 0.1), wall, [0, 2, -3]), part(B(0.1, 4, 6), wall, [-4, 2, 0]));
-  if (type !== 'outdoor') g.add(part(B(1.8, 1.4, 0.05), '#7FE0D6', [2, 2.2, -2.94]), part(B(2, 0.1, 0.1), '#5A3FA0', [2, 1.45, -2.9]));
+  if (type !== 'outdoor') g.add(part(B(1.8, 1.4, 0.05), '#CFE3D6', [2, 2.2, -2.94]), part(B(2, 0.1, 0.1), '#24513A', [2, 1.45, -2.9]));
   const furniture = {
-    living: [[B(3, 0.8, 1.2), '#5A3FA0', [-1.5, 0.45, -1.8]], [B(3, 0.9, 0.3), '#5A3FA0', [-1.5, 1, -2.4]], [B(1.2, 0.5, 0.8), '#C9A24A', [0.6, 0.3, 0.8]]],
-    bedroom: [[B(3.2, 0.6, 2.2), '#ffffff', [-1.4, 0.35, -1.6]], [B(3.2, 1.2, 0.2), '#5A3FA0', [-1.4, 1, -2.8]], [B(1.2, 0.5, 0.8), '#C9A24A', [0.6, 0.3, 0.8]]],
-    entrance: [[B(1.6, 2.6, 0.1), '#F47B20', [-0.4, 1.35, -2.92]], [B(1.8, 0.05, 1), '#5A3FA0', [-0.4, 0.08, -2.2]], [B(1.2, 0.5, 0.8), '#C9A24A', [0.6, 0.3, 0.8]]],
-    outdoor: [[B(4, 1.6, 0.1), '#C9A24A', [0, 0.85, -2.3]], [B(0.3, 2, 0.3), '#8A8FA0', [-2.2, 1, -2.3]], [B(0.3, 2, 0.3), '#8A8FA0', [2.2, 1, -2.3]], [B(1.2, 0.5, 0.8), '#5A3FA0', [0.6, 0.3, 0.8]]],
-    utility: [[B(1.4, 2.2, 0.5), '#ffffff', [-3.6, 1.2, -1]], [B(1.2, 0.5, 0.8), '#C9A24A', [0.6, 0.3, 0.8]]],
+    living: [[B(3, 0.8, 1.2), '#24513A', [-1.5, 0.45, -1.8]], [B(3, 0.9, 0.3), '#24513A', [-1.5, 1, -2.4]], [B(1.2, 0.5, 0.8), '#C39C67', [0.6, 0.3, 0.8]]],
+    bedroom: [[B(3.2, 0.6, 2.2), '#ffffff', [-1.4, 0.35, -1.6]], [B(3.2, 1.2, 0.2), '#24513A', [-1.4, 1, -2.8]], [B(1.2, 0.5, 0.8), '#C39C67', [0.6, 0.3, 0.8]]],
+    entrance: [[B(1.6, 2.6, 0.1), '#8A6A3D', [-0.4, 1.35, -2.92]], [B(1.8, 0.05, 1), '#24513A', [-0.4, 0.08, -2.2]], [B(1.2, 0.5, 0.8), '#C39C67', [0.6, 0.3, 0.8]]],
+    outdoor: [[B(4, 1.6, 0.1), '#C39C67', [0, 0.85, -2.3]], [B(0.3, 2, 0.3), '#8A8FA0', [-2.2, 1, -2.3]], [B(0.3, 2, 0.3), '#8A8FA0', [2.2, 1, -2.3]], [B(1.2, 0.5, 0.8), '#24513A', [0.6, 0.3, 0.8]]],
+    utility: [[B(1.4, 2.2, 0.5), '#ffffff', [-3.6, 1.2, -1]], [B(1.2, 0.5, 0.8), '#C39C67', [0.6, 0.3, 0.8]]],
   };
   for (const [geo, c, p] of furniture[type] || furniture.living) g.add(part(geo, c, p));
   const [x, y, z, ry] = ANCHOR[spot] || ANCHOR.wall;
@@ -132,7 +133,7 @@ function buildRoom(type, product, spot) {
   holder.position.set(x, y, z + 0.1);
   holder.rotation.y = ry;
   const bad = part(B(0.25, 0.6, 0.05), '#D9433B', [x, y + 0.6, z + 0.3], undefined, true);
-  const ring = part(C(0.6, 0.04, 20), TEAL, [x, y - 0.55, z + 0.3], undefined, true);
+  const ring = part(C(0.6, 0.04, 20), GOLD, [x, y - 0.55, z + 0.3], undefined, true);
   g.add(holder, bad, ring);
   return { g, holder, bad, ring };
 }
@@ -146,7 +147,7 @@ export async function mount(stage, cfg) {
   canvas.setAttribute('aria-hidden', 'true');
   stage.append(canvas);
   const scene = new Scene(), camera = new PerspectiveCamera(mode === 'viewer' ? 35 : 50, 4 / 3, 0.1, 100);
-  const amb = new AmbientLight(0xffffff, 0.7), sun = new DirectionalLight(0xffffff, 1.6), lamp = new PointLight('#ffd9a0', 0, 12);
+  const amb = new AmbientLight(0xffffff, 0.7), sun = new DirectionalLight(0xffffff, 1.6), lamp = new PointLight('#ffe2b0', 0, 12);
   sun.position.set(3, 5, 4);
   lamp.position.set(0, 3.4, 0);
   scene.add(amb, sun, lamp);

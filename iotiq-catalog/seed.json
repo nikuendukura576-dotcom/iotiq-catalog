@@ -1643,7 +1643,7 @@
         "preset": "screen",
         "color": "#2a2a33",
         "wide": false,
-        "glow": "#9cc8ff"
+        "glow": "#E2C48F"
       },
       "scene": {
         "room": "living",
@@ -1796,7 +1796,7 @@
         "preset": "screen",
         "color": "#2a2a33",
         "wide": false,
-        "glow": "#2BB3A6"
+        "glow": "#C39C67"
       },
       "scene": {
         "room": "bedroom",

@@ -6,8 +6,8 @@ const SPOTS = ['wall', 'ceiling', 'window', 'door', 'table', 'panel', 'tank', 'g
 
 export function page(title, body, { csrf, nav = true, flash = '' } = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>${esc(title)} · IOTIQ Owner</title><link rel="stylesheet" href="/static/admin.css"><script src="/static/admin.js" defer></script></head><body${csrf ? ` data-idle="900"` : ''}>
-<header><strong>IOTIQ Owner</strong>${nav ? `<nav><a href="/">Dashboard</a><a href="/categories">Categories</a><a href="/products">Products</a><a href="/settings">Site settings</a><a href="/audit">Audit log</a><a href="/account">Account</a>
+<title>${esc(title)} · IOTIQ Owner</title><link rel="icon" href="/static/mark.png" type="image/png"><link rel="stylesheet" href="/static/admin.css"><script src="/static/admin.js" defer></script></head><body${csrf ? ` data-idle="900"` : ''}>
+<header><span class="brand"><img src="/static/logo.png" width="110" height="24" alt="IOTIQ"><span>Owner</span></span>${nav ? `<nav><a href="/">Dashboard</a><a href="/categories">Categories</a><a href="/products">Products</a><a href="/settings">Site settings</a><a href="/audit">Audit log</a><a href="/account">Account</a>
 <form method="post" action="/logout"><input type="hidden" name="_csrf" value="${esc(csrf)}"><button>Log out</button></form></nav>` : ''}</header>
 <main>${flash ? `<p class="flash" role="status">${esc(flash)}</p>` : ''}<h1>${esc(title)}</h1>${body}</main><p id="idle" hidden role="alert">Your session is about to expire. Save your work.</p></body></html>`;
 }

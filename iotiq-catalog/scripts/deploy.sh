@@ -10,6 +10,9 @@ case "${1:-}" in
     npx --yes wrangler@4.20.0 pages deploy "${2:-public-site/dist}" --project-name "$CF_PAGES_PROJECT" --branch main --commit-dirty=true
     ;;
   owner)
+    id iotiq >/dev/null 2>&1 || useradd --system --home /var/lib/iotiq --shell /usr/sbin/nologin iotiq
+    install -d -m 700 -o root -g root /etc/iotiq
+    test -f /etc/iotiq/owner.env || { echo 'Create /etc/iotiq/owner.env (mode 600) from .env.example first.' >&2; exit 1; }
     npm ci --omit=dev
     install -d -m 700 -o iotiq -g iotiq /var/lib/iotiq
     install -m 644 deploy/iotiq-owner.service /etc/systemd/system/iotiq-owner.service

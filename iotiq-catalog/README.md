@@ -1,21 +1,25 @@
 # IOTIQ CATALOG
 
-Two connected websites:
+Two connected websites in the IOTIQ palette: forest green #11271C, premium gold #C39C67, warm ivory #F4EFE2, soft cream #F1EDE1.
 
 - **Public catalog** (`public-site/`): static, pre-built HTML/CSS/JS for a CDN. No database, no login, no cookies, no third-party scripts.
 - **Owner site** (`owner-site/`): login-only CMS on a separate, non-guessable hostname. Node 20+, Fastify, SQLite. Publish regenerates the public site with the same build script and templates.
 
-## Setup (local)
+## See both websites on your computer (Windows, Mac or Linux)
 
-```bash
-npm ci                                   # .npmrc: exact versions, no install scripts (natives are prebuilt)
-cp .env.example .env                     # set DATA_KEY=$(openssl rand -hex 32), OWNER_HOST=localhost, DATA_DIR=./data, PUBLIC_OUT=./public-site/dist
-set -a; . ./.env; set +a
-npm run setup-owner                      # once only: creates the owner, prints the TOTP QR + 10 backup codes, loads seed.json
-npm start                                # owner site on http://127.0.0.1:3100 (browse via http://localhost:3100)
-npm run build                            # optional: build the public site from seed.json into public-site/dist
-npm test                                 # 31 automated tests (security, owner flow, links, SEO, budgets)
-```
+The **public site** is a set of static HTML pages. The **owner site** is a small Node.js server (it has no HTML file to double-click), so start it with one command:
+
+1. Install **Node.js 20.12 or newer** (nodejs.org, LTS).
+2. Open a terminal in this folder (on Windows: in File Explorer type `cmd` in the address bar).
+3. Run `npm install`, then `npm run dev`.
+4. The first time, it asks for an owner email and password (14+ characters) and shows a QR code. Scan it with Google/Microsoft Authenticator and save the 10 backup codes.
+5. Open **http://localhost:8080/** for the public site and **http://localhost:3100/login** for the owner site.
+
+Edit a product in the owner site, press **Publish to live site**, and refresh the public site to see the change. `npm run dev` creates `.env` with a random encryption key the first time; keep that file, because the local database can't be read without it.
+
+Other commands: `npm run preview` (public site only, from `public-site/dist`), `npm run build` (rebuild the public site from seed.json), `npm test` (31 automated tests), `npm start` + `npm run setup-owner` (production).
+
+The built public site also works from any folder or static server (for example VS Code Live Server opened on the project folder). Opening `index.html` by double-click (`file://`) is not supported: browsers block the 3D module and don't open folder links there.
 
 ## Deployment
 
@@ -37,6 +41,7 @@ Backups: copy `$DATA_DIR/owner.db` (content and media are already AES-256-GCM en
 | `PUBLIC_BASE_URL` | Public catalog URL for canonical, sitemap and OG (default `https://catalog.iotiq.co.in`, **owner to confirm**) |
 | `PUBLIC_OUT` | Where Publish writes the live static site |
 | `PORT`, `BIND` | Owner site listen address (default `3100`, `127.0.0.1`) |
+| `PREVIEW_PORT` | Local public-site port for `npm run dev` (default `8080`) |
 | `TRUST_PROXY` | Proxy to trust for client IP (default `127.0.0.1`, i.e. Caddy) |
 | `IP_ALLOWLIST` | Optional comma-separated client IPs allowed to reach the owner site |
 | `PUBLISH_DEPLOY` | `true` = Publish also pushes to Cloudflare Pages |
@@ -49,13 +54,14 @@ Secrets live only in the environment (`/etc/iotiq/owner.env`, mode 600), never i
 ```
 public-site/build.mjs        one build script (data → static site); used by the CLI and by Publish
 public-site/src/templates.mjs one set of templates
-public-site/src/pixel.mjs    original pixel art (logo, mascot "Qbit", hero, rooms, icons)
+public-site/src/pixel.mjs    original pixel art (mascot "Qbit", hero, rooms, icons) in the IOTIQ palette
+public-site/src/brand/       IOTIQ logo + O-mark (from the supplied logo): header, footer, favicon, OG card, owner site
 public-site/src/js/scene.js  the one shared Three.js module (all models, before/after, room tour)
 public-site/dist/            build output (static site)
 owner-site/                  Fastify app: server, auth (Argon2id + TOTP), encrypted SQLite store, views
 seed.json, seed-media/       catalogue content and the product photos cropped from the PDF
-scripts/                     setup-owner (first run), build, deploy
-tests/                       node:test suites + a local static server that applies _headers
+scripts/                     dev (one-command local run), setup-owner (first run), build, serve (local static server), deploy
+tests/                       node:test suites
 docs/                        design system, content/SEO, stage sign-offs, layouts at 360/768/1280
 ```
 
@@ -87,4 +93,4 @@ All other feature and benefit wording is 1:1 with the PDF, and a test checks eve
 - **Feature/benefit rows look mismatched in the PDF** on several pages (e.g. 3 Module "Backlit Key Icons" beside "Fits Beside Door Frames", Gate "Obstacle Detection" beside "Open Gate From Anywhere"). The site shows features and benefits as two separate lists, so no pairing is implied. Please confirm.
 - **OWNER TO CONFIRM** (also listed on the dashboard): the 39 "What is it" and history texts, the site history, the four legal pages (draft, not legal advice; have counsel review for DPDP Act 2023 / IT Act), and the Wired vs Wireless and Technical Snapshot pages. The PDF lists those two but has no content for them, so they hold a short holding text.
 - **Domain:** www.iotiq.co.in is your existing website, so the catalog defaults to `catalog.iotiq.co.in`. Change `PUBLIC_BASE_URL` (and `site.baseUrl`) if you want another address.
-- **Fonts:** Press Start 2P and VT323 (SIL OFL 1.1, self-hosted, subset; licences in `public-site/src/fonts/`).
+- **Fonts:** Press Start 2P and VT323 (SIL OFL 1.1, self-hosted, subset; licence in `public-site/src/fonts/OFL.txt`).

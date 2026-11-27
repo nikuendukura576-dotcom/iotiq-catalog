@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, cp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import sharp from 'sharp';
 import { buildApp } from '../owner-site/server.mjs';
@@ -44,7 +45,7 @@ before(async () => {
   dir = await mkdtemp(join(tmpdir(), 'iotiq-'));
   env = { NODE_ENV: 'test', DATA_KEY: randomBytes(32).toString('hex'), DATA_DIR: dir, OWNER_HOST: HOST, PUBLIC_OUT: join(dir, 'public') };
   ({ secret, codes } = await createOwner(env, EMAIL, PASS));
-  await cp(new URL('../.cache/img', import.meta.url).pathname, join(dir, 'cache'), { recursive: true }).catch(() => {});
+  await cp(fileURLToPath(new URL('../.cache/img', import.meta.url)), join(dir, 'cache'), { recursive: true }).catch(() => {});
   ({ app, store } = await buildApp(env));
 });
 after(async () => { await app.close(); await rm(dir, { recursive: true, force: true }); });
