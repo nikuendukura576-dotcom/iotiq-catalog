@@ -1,0 +1,22 @@
+# Owner site origin (admin.<domain> with a non-guessable name). The public site is on Cloudflare Pages.
+# Cloudflare (proxied, SSL "Full (strict)", WAF on, optional Cloudflare Access) sits in front.
+{
+	servers {
+		protocols h1 h2 h3
+		# Trust Cloudflare so the app sees the real client IP. Paste the ranges from
+		# https://www.cloudflare.com/ips/ after "static", space separated.
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+	}
+}
+
+{$OWNER_HOST} {
+	tls {
+		protocols tls1.3
+	}
+	request_body {
+		max_size 6MB
+	}
+	header -Server
+	reverse_proxy 127.0.0.1:3100
+}

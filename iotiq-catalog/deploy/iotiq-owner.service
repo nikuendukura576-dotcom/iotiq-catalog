@@ -1,0 +1,22 @@
+[Unit]
+Description=IOTIQ owner site
+After=network-online.target
+
+[Service]
+User=iotiq
+Group=iotiq
+WorkingDirectory=/opt/iotiq-catalog
+EnvironmentFile=/etc/iotiq/owner.env
+ExecStart=/usr/bin/node owner-site/server.mjs
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/iotiq
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

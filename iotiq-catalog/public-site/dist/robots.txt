@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://catalog.iotiq.co.in/sitemap.xml

@@ -1,0 +1,1892 @@
+{
+  "site": {
+    "title": "IOTIQ CATALOG",
+    "tagline": "Your home is still old school. Upgrade it.",
+    "intro": "IOTIQ is a smart automation brand for residential and commercial spaces. Designed for smarter living: one ecosystem of smart solutions, connecting every space intelligently.",
+    "history": "IOTIQ is a sub-brand of ACS Technologies Limited, based in Hyderabad. It brings smart living, comfort, security and KNX wired automation together in one ecosystem.",
+    "historyConfirmed": false,
+    "badges": [
+      "No Rewiring Needed",
+      "Voice Assistant Compatible",
+      "Control From Anywhere",
+      "Fits Existing Switchboards"
+    ],
+    "contact": {
+      "phone": "+91 8984684689",
+      "web": "www.iotiq.co.in",
+      "zoneLabel": "Visit our Experience Zone",
+      "address": "Level 6, Pardha's Picasa, Madhapur, Telangana, Hyderabad-500081"
+    },
+    "baseUrl": "https://catalog.iotiq.co.in"
+  },
+  "categories": [
+    {
+      "slug": "smart-living-essentials",
+      "name": "Smart Living Essentials",
+      "order": 0
+    },
+    {
+      "slug": "comfort-convenience",
+      "name": "Comfort & Convenience",
+      "order": 1
+    },
+    {
+      "slug": "security-access",
+      "name": "Security & Access",
+      "order": 2
+    },
+    {
+      "slug": "wired-automation-knx",
+      "name": "Wired Automation (KNX)",
+      "order": 3
+    }
+  ],
+  "products": [
+    {
+      "slug": "smart-touch-panels",
+      "name": "Smart Touch Panels",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 0,
+      "published": true,
+      "tagline": "One-Touch Control",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Capacitive Touch Interface",
+        "Scene Control From Mobile & Remote",
+        "Premium & Matte Glass Finish",
+        "Customisable Icons"
+      ],
+      "benefits": [
+        "One-Touch Control",
+        "Centralized Control Experience",
+        "Clean Modern Look",
+        "Easy To Use For All Users"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "smart-touch-panels.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 2,
+        "rows": 2,
+        "keys": 4,
+        "sockets": 0,
+        "frame": "#c9a24a"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "retrofits",
+      "name": "Retrofits",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 1,
+      "published": true,
+      "tagline": "Upgrade Without Damaging Interiors",
+      "whatIs": "A small smart module that fits behind your existing switchboard. Your switches stay, and the home becomes smart.",
+      "history": "Early home automation needed new wiring. Retrofit modules made it possible to upgrade the switches already on the wall.",
+      "textConfirmed": false,
+      "features": [
+        "No Rewiring Needed",
+        "Minimal to Zero Civil Work",
+        "Fits Existing Switchboards",
+        "Easy Installation"
+      ],
+      "benefits": [
+        "Upgrade Without Damaging Interiors",
+        "Cost-Effective Smart Solution",
+        "Faster Installation",
+        "Great For Old Homes"
+      ],
+      "variants": [],
+      "image": "retrofits.webp",
+      "glb": null,
+      "model": {
+        "preset": "box",
+        "w": 1.6,
+        "h": 0.7,
+        "d": 0.5,
+        "color": "#f2f2ee",
+        "leds": 5
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-2-module",
+      "name": "Smart Touch Panel (2 Module)",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 2,
+      "published": true,
+      "tagline": "Swap One Switch, No Re-Chiselling",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Fits A Single Wall Box",
+        "Built-In USB Type-A and Type-C Ports",
+        "16A Heavy-Duty Key Option",
+        "Black Glass, Gold Finish"
+      ],
+      "benefits": [
+        "Swap One Switch, No Re-Chiselling",
+        "Smooth Speed Control In A Tiny Plate",
+        "Dedicated Control For Geyser Or Pump",
+        "Mix Sizes On One Wall, No Mismatch"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-2-module.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 2,
+        "rows": 1,
+        "keys": 2,
+        "sockets": 0,
+        "frame": "#c9a24a"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-3-module",
+      "name": "Smart Touch Panel (3 Module)",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 3,
+      "published": true,
+      "tagline": "High Control Density, Slim Footprint",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Slim 3 Module Plate",
+        "16A Socket Option",
+        "Backlit Key Icons",
+        "Lights, Fan & One Extra Control"
+      ],
+      "benefits": [
+        "High Control Density, Slim Footprint",
+        "Power Point And Control In One Plate",
+        "Fits Beside Door Frames And Pillars",
+        "Easy To Find At Night"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-3-module.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 1,
+        "rows": 1,
+        "keys": 3,
+        "sockets": 0,
+        "frame": "#2a2a33",
+        "vertical": true
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-4-module",
+      "name": "Smart Touch Panel (4 Module)",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 4,
+      "published": true,
+      "tagline": "Lights & Fan From One Panel",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "4 Touch Keys + Universal Socket",
+        "Voice Assistant Compatible",
+        "300+ Customisable Icons",
+        "Multi-Load & Power Control"
+      ],
+      "benefits": [
+        "Lights & Fan From One Panel",
+        "Set The Mood Instantly",
+        "Simple For Every User",
+        "Complete Small-Room Control"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-4-module.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 4,
+        "rows": 1,
+        "keys": 4,
+        "sockets": 1,
+        "frame": "#2a2a33"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-6-module-8-switch",
+      "name": "Smart Touch Panel (6 Module, 8 Switch)",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 5,
+      "published": true,
+      "tagline": "Operate From Anywhere",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Control Through Voice Command",
+        "Remote Operation",
+        "App Timers & Schedules",
+        "8 Touch Switches In A 6-Module Size"
+      ],
+      "benefits": [
+        "Operate From Anywhere",
+        "Clean, Modern Wall",
+        "Room Ready Before You Walk In",
+        "Complete Bedroom Board"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-6-module-8-switch.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 6,
+        "rows": 1,
+        "keys": 8,
+        "sockets": 0,
+        "frame": "#2a2a33"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-8-module",
+      "name": "Smart Touch Panel (8 Module)",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 6,
+      "published": true,
+      "tagline": "Room Control In One Place",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Horizontal or Vertical Options",
+        "8 Touch Keys Plus Socket",
+        "Dedicated Scene Key",
+        "Two-Way Circuit Support"
+      ],
+      "benefits": [
+        "Room Control In One Place",
+        "Eight Lighting Circuits, One Plate",
+        "Relax, Dinner Or Movie Light In One Touch",
+        "Clear For Guests & Family"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-8-module.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 8,
+        "rows": 1,
+        "keys": 8,
+        "sockets": 1,
+        "frame": "#2a2a33"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-12-module",
+      "name": "Smart Touch Panel (12 Module)",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 7,
+      "published": true,
+      "tagline": "Whole Hall Lighting On One Plate",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Large 12 Module Plate",
+        "High Control-Point Count",
+        "Premium Finish Options",
+        "Mobile & Remote Scene Control"
+      ],
+      "benefits": [
+        "Whole Hall Lighting On One Plate",
+        "Different Comfort Zones In One Room",
+        "Right-Size The Board To The Room",
+        "Matches Every Interior"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-12-module.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 6,
+        "rows": 2,
+        "keys": 12,
+        "sockets": 0,
+        "frame": "#2a2a33"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-16-module",
+      "name": "Smart Touch Panel (16 Module)",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 8,
+      "published": true,
+      "tagline": "Curtains And Lights From One Spot",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Curtain Open / Stop / Close Key",
+        "Dimmer Per Light Group",
+        "Fade Transitions Between Scenes",
+        "16 Touch Keys + 2 Sockets"
+      ],
+      "benefits": [
+        "Curtains And Lights From One Spot",
+        "Fine-Tune Brightness Zone By Zone",
+        "Lights Shift Gently, Never Abruptly",
+        "Zoned Control For Open-Plan Living"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-16-module.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 8,
+        "rows": 2,
+        "keys": 16,
+        "sockets": 2,
+        "frame": "#2a2a33"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "touch-panel-18-module",
+      "name": "Smart Touch Panel (18 Module, 16 Switch, 2 Socket)",
+      "seoTitle": "Smart Touch Panel 18 Module",
+      "category": "smart-living-essentials",
+      "order": 9,
+      "published": true,
+      "tagline": "Maximum Control, Single Panel",
+      "whatIs": "A glass touch panel that replaces old wall switches. One touch controls lights, fans and scenes.",
+      "history": "Wall switches were simple mechanical toggles for most of the last century. Touch glass moved from phones to the wall as homes became connected.",
+      "textConfirmed": false,
+      "features": [
+        "Near-Square Plate Format",
+        "16 Switches with 2 Sockets (6A)",
+        "Wide Device Coverage",
+        "Premium Glass, Matte Or Metal Frame"
+      ],
+      "benefits": [
+        "Maximum Control, Single Panel",
+        "Design-Grade Mood Lighting",
+        "Charging And Control On One Wall Point",
+        "Statement Panel For Premium Spaces"
+      ],
+      "variants": [
+        {
+          "label": "2 Module",
+          "slug": "touch-panel-2-module"
+        },
+        {
+          "label": "3 Module",
+          "slug": "touch-panel-3-module"
+        },
+        {
+          "label": "4 Module",
+          "slug": "touch-panel-4-module"
+        },
+        {
+          "label": "6 Module, 8 Switch",
+          "slug": "touch-panel-6-module-8-switch"
+        },
+        {
+          "label": "8 Module",
+          "slug": "touch-panel-8-module"
+        },
+        {
+          "label": "12 Module",
+          "slug": "touch-panel-12-module"
+        },
+        {
+          "label": "16 Module",
+          "slug": "touch-panel-16-module"
+        },
+        {
+          "label": "18 Module",
+          "slug": "touch-panel-18-module"
+        }
+      ],
+      "image": "touch-panel-18-module.webp",
+      "glb": null,
+      "model": {
+        "preset": "panel",
+        "cols": 6,
+        "rows": 3,
+        "keys": 16,
+        "sockets": 2,
+        "frame": "#2a2a33"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "dimming-light-drivers",
+      "name": "Dimming Light Drivers",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 10,
+      "published": true,
+      "tagline": "Personalized Lighting Ambience & Scenes",
+      "whatIs": "An LED driver that powers your lights and lets you dim them smoothly from the app or a scene.",
+      "history": "Older dimmers often made LEDs flicker. Modern dimmable drivers control LED brightness smoothly.",
+      "textConfirmed": false,
+      "features": [
+        "Flicker-Free Operation",
+        "Mobile App Operation",
+        "Scene Compatibility",
+        "Long-Lasting Drivers"
+      ],
+      "benefits": [
+        "Personalized Lighting Ambience & Scenes",
+        "Improved Comfort",
+        "Extended LED Life",
+        "Ideal for Mood Lighting"
+      ],
+      "variants": [],
+      "image": "dimming-light-drivers.webp",
+      "glb": null,
+      "model": {
+        "preset": "box",
+        "w": 1.4,
+        "h": 0.6,
+        "d": 0.8,
+        "color": "#e9ecf2",
+        "leds": 0
+      },
+      "scene": {
+        "room": "living",
+        "spot": "ceiling",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "ir-blasters",
+      "name": "IR Blasters",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 11,
+      "published": true,
+      "tagline": "Control Older Devices From Phone",
+      "whatIs": "A small hub that sends infrared signals, like a TV or AC remote, from your phone or voice.",
+      "history": "Infrared remotes have controlled TVs and ACs for decades. An IR blaster lets your phone send that same signal.",
+      "textConfirmed": false,
+      "features": [
+        "Mobile Control",
+        "Works with Voice",
+        "Controls Multiple Devices"
+      ],
+      "benefits": [
+        "Control Older Devices From Phone",
+        "Replace Multiple Remotes",
+        "Bring Legacy Appliances Into Smart Control"
+      ],
+      "variants": [],
+      "image": "ir-blasters.webp",
+      "glb": null,
+      "model": {
+        "preset": "cube",
+        "color": "#1d1d22"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "table",
+        "before": "A pile of remotes. Getting up to switch every device by hand.",
+        "after": "Your phone or voice runs everything. One place, every device."
+      }
+    },
+    {
+      "slug": "motion-sensors",
+      "name": "Motion Sensors",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 12,
+      "published": true,
+      "tagline": "Lights Activate On Movement",
+      "whatIs": "A sensor that notices movement and switches lights on when someone walks in.",
+      "history": "Motion sensing began in security and outdoor lighting. Today it also drives comfort and energy saving indoors.",
+      "textConfirmed": false,
+      "features": [
+        "Motion Detection",
+        "Wide Room Coverage",
+        "Low Power Consumption"
+      ],
+      "benefits": [
+        "Lights Activate On Movement",
+        "Improves Convenience At Night",
+        "Saves Energy"
+      ],
+      "variants": [],
+      "image": "motion-sensors.webp",
+      "glb": null,
+      "model": {
+        "preset": "puck",
+        "color": "#f4f4f2"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "ceiling",
+        "before": "Feeling for the switch in the dark.",
+        "after": "Lights come on as you walk in."
+      }
+    },
+    {
+      "slug": "smart-energy-meter",
+      "name": "Smart Energy Meter",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 13,
+      "published": true,
+      "tagline": "Avoid Unexpected Bills",
+      "whatIs": "A meter that shows your electricity use live on your phone.",
+      "history": "Electricity meters were read by hand once a month. Smart meters show use as it happens.",
+      "textConfirmed": false,
+      "features": [
+        "Tracks Live Usage",
+        "Shows Usage Trends",
+        "Alerts Overload",
+        "Mobile Monitoring"
+      ],
+      "benefits": [
+        "Avoid Unexpected Bills",
+        "Detect Issues Early",
+        "Improve Cost Control"
+      ],
+      "variants": [],
+      "image": "smart-energy-meter.webp",
+      "glb": null,
+      "model": {
+        "preset": "meter",
+        "color": "#f2f2ee"
+      },
+      "scene": {
+        "room": "utility",
+        "spot": "panel",
+        "before": "The electricity bill is a surprise every month.",
+        "after": "See your power use live and catch problems early."
+      }
+    },
+    {
+      "slug": "scenes",
+      "name": "Scenes",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 14,
+      "published": true,
+      "tagline": "One-Touch Mood Recall",
+      "whatIs": "A scene sets many lights to a chosen mood with one touch.",
+      "history": "Lighting scenes began in theatres and hotels. Home automation now brings one-touch moods to every room.",
+      "textConfirmed": false,
+      "features": [
+        "Preset Brightness for Light Groups",
+        "Warm To Cool White Tuning",
+        "Smooth Fade Transitions",
+        "Panel, App, Remote & Schedule Triggers"
+      ],
+      "benefits": [
+        "One-Touch Mood Recall",
+        "Lighting That Matches Your Day",
+        "Gentle Shifts, Zero Glare",
+        "Effortless Automated Ambience"
+      ],
+      "variants": [],
+      "image": "scenes.webp",
+      "glb": null,
+      "model": {
+        "preset": "phone",
+        "color": "#f4f4f2"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "table",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "smart-remote",
+      "name": "Smart Remote",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 15,
+      "published": true,
+      "tagline": "Control Without Your Phone",
+      "whatIs": "A handheld remote for lights, fans and curtains. No phone needed.",
+      "history": "Remote controls started with TVs. A smart remote now covers the whole room.",
+      "textConfirmed": false,
+      "features": [
+        "Handheld Wireless Control",
+        "Scene Buttons",
+        "Lights, Fans & Curtains",
+        "Simple Button Layout"
+      ],
+      "benefits": [
+        "Control Without Your Phone",
+        "Set The Mood Instantly",
+        "One Remote, Many Devices",
+        "Easy For Every Family Member"
+      ],
+      "variants": [],
+      "image": "smart-remote.webp",
+      "glb": null,
+      "model": {
+        "preset": "handheld",
+        "color": "#1f3b2c",
+        "buttons": 4
+      },
+      "scene": {
+        "room": "living",
+        "spot": "table",
+        "before": "A pile of remotes. Getting up to switch every device by hand.",
+        "after": "Your phone or voice runs everything. One place, every device."
+      }
+    },
+    {
+      "slug": "mobile-app",
+      "name": "Mobile App",
+      "seoTitle": "",
+      "category": "smart-living-essentials",
+      "order": 16,
+      "published": true,
+      "tagline": "Home In Your Pocket",
+      "whatIs": "One app to control your IOTIQ devices, at home or away.",
+      "history": "Each device once came with its own remote or app. One app now brings them together.",
+      "textConfirmed": false,
+      "features": [
+        "Control From Anywhere",
+        "All Devices In One App",
+        "Scenes & Timers",
+        "Voice Assistant Compatible"
+      ],
+      "benefits": [
+        "Home In Your Pocket",
+        "One App, Not Many",
+        "Automate Your Daily Routine",
+        "Hands-Free Control"
+      ],
+      "variants": [],
+      "image": "mobile-app.webp",
+      "glb": null,
+      "model": {
+        "preset": "phone",
+        "color": "#1f3b2c"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "table",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "smart-curtains",
+      "name": "Smart Curtains",
+      "seoTitle": "",
+      "category": "comfort-convenience",
+      "order": 17,
+      "published": true,
+      "tagline": "Hands-Free Control",
+      "whatIs": "A motor that opens and closes your curtains by app, voice or schedule.",
+      "history": "Motorised curtains were once found mostly in theatres and hotels. Quiet motors brought them into homes.",
+      "textConfirmed": false,
+      "features": [
+        "Motorized Operation",
+        "App, Voice and Manual Control",
+        "Daily Scheduling",
+        "Silent Operation"
+      ],
+      "benefits": [
+        "Hands-Free Control",
+        "Control From Anywhere",
+        "Automate Your Daily Routine",
+        "Smooth, Silent Operation"
+      ],
+      "variants": [],
+      "image": "smart-curtains.webp",
+      "glb": null,
+      "model": {
+        "preset": "curtain",
+        "color": "#eeeeea"
+      },
+      "scene": {
+        "room": "bedroom",
+        "spot": "window",
+        "before": "Getting up to pull every curtain, every day.",
+        "after": "Curtains open and close on their own schedule."
+      }
+    },
+    {
+      "slug": "water-automation",
+      "name": "Water Automation",
+      "seoTitle": "",
+      "category": "comfort-convenience",
+      "order": 18,
+      "published": true,
+      "tagline": "Prevent Tank Overflow",
+      "whatIs": "A controller that watches tank levels and runs the pump for you.",
+      "history": "Tanks were checked by climbing up and looking. Level sensing and pump control now do it automatically.",
+      "textConfirmed": false,
+      "features": [
+        "Remote Level Monitoring",
+        "Dry-Run Cutoff",
+        "Sump Automation",
+        "Overflow Auto Shutoff"
+      ],
+      "benefits": [
+        "Prevent Tank Overflow",
+        "Protect Pumps From Over-Running Damage",
+        "Reduce Manual Monitoring",
+        "Reduced Energy Consumption"
+      ],
+      "variants": [],
+      "image": "water-automation.webp",
+      "glb": null,
+      "model": {
+        "preset": "tank",
+        "color": "#f2f2ee"
+      },
+      "scene": {
+        "room": "utility",
+        "spot": "tank",
+        "before": "Climbing up to check the tank. Overflow. A pump running dry.",
+        "after": "The pump stops on time and the tank stays in check."
+      }
+    },
+    {
+      "slug": "gate-automation",
+      "name": "Gate Automation",
+      "seoTitle": "",
+      "category": "comfort-convenience",
+      "order": 19,
+      "published": true,
+      "tagline": "Secure Entry & Exit",
+      "whatIs": "A motor that opens and closes your gate, with safety sensing.",
+      "history": "Gates were pushed open by hand. Motorised gates added remote access and safety sensing.",
+      "textConfirmed": false,
+      "features": [
+        "Motorized Gate Control",
+        "RFID Mobile Access",
+        "Auto-Close After Entry",
+        "Obstacle Detection Safety"
+      ],
+      "benefits": [
+        "Secure Entry & Exit",
+        "Convenient Vehicle Access",
+        "No More Manual Gate Pushing",
+        "Open Gate From Anywhere"
+      ],
+      "variants": [],
+      "image": "gate-automation.webp",
+      "glb": null,
+      "model": {
+        "preset": "gatemotor",
+        "color": "#7fb7e6"
+      },
+      "scene": {
+        "room": "outdoor",
+        "spot": "gate",
+        "before": "Stopping the car and pushing the gate by hand.",
+        "after": "The gate opens for you and closes behind you."
+      }
+    },
+    {
+      "slug": "smart-locks",
+      "name": "Smart Locks",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 20,
+      "published": true,
+      "tagline": "Keyless Access",
+      "whatIs": "A door lock you open with a fingerprint, PIN or card instead of a key.",
+      "history": "Mechanical key locks have been used for centuries. Digital locks replace the key with your fingerprint or a code.",
+      "textConfirmed": false,
+      "features": [
+        "Fingerprint Unlock Access",
+        "PIN Code Entry",
+        "RFID Card Access",
+        "Auto-Lock Function"
+      ],
+      "benefits": [
+        "Keyless Access",
+        "Enhanced Security",
+        "Share Guest Access Easily",
+        "Never Carry Keys"
+      ],
+      "variants": [],
+      "image": "smart-locks.webp",
+      "glb": null,
+      "model": {
+        "preset": "lock",
+        "color": "#c9ccd2"
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "door",
+        "before": "Who is at the door? Keys lost again. No idea if the door is shut.",
+        "after": "See, speak and unlock from anywhere. Know the moment a door moves."
+      }
+    },
+    {
+      "slug": "video-door-phone",
+      "name": "Video Door Phone",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 21,
+      "published": true,
+      "tagline": "Verify Visitors Before Opening",
+      "whatIs": "An indoor video screen to see and talk to visitors at your door.",
+      "history": "Door intercoms started as audio only. Video door phones added a face to the voice.",
+      "textConfirmed": false,
+      "features": [
+        "HD Video Calling",
+        "Two-Way Audio",
+        "Remote Unlock",
+        "Clear Night Vision"
+      ],
+      "benefits": [
+        "Verify Visitors Before Opening",
+        "Speak to Visitors Remotely",
+        "Improved Entry Security",
+        "Greater Peace of Mind"
+      ],
+      "variants": [],
+      "image": "video-door-phone.webp",
+      "glb": null,
+      "model": {
+        "preset": "screen",
+        "color": "#9aa0a8",
+        "wide": true
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "door",
+        "before": "Who is at the door? Keys lost again. No idea if the door is shut.",
+        "after": "See, speak and unlock from anywhere. Know the moment a door moves."
+      }
+    },
+    {
+      "slug": "video-doorbell",
+      "name": "Video Doorbell",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 22,
+      "published": true,
+      "tagline": "Never Miss a Visitor",
+      "whatIs": "A doorbell with a camera that alerts your phone when someone rings.",
+      "history": "Doorbells went from mechanical chimes to electric bells. Video doorbells now bring the visitor to your phone.",
+      "textConfirmed": false,
+      "features": [
+        "HD Video Doorbell",
+        "Visitor Recording",
+        "Instant Mobile Alerts",
+        "Talk From Your Phone"
+      ],
+      "benefits": [
+        "Never Miss a Visitor",
+        "Know Before The Door Opens",
+        "Monitor Package Arrivals & Theft",
+        "Track Visitor History"
+      ],
+      "variants": [],
+      "image": "video-doorbell.webp",
+      "glb": null,
+      "model": {
+        "preset": "screen",
+        "color": "#22242a",
+        "wide": false
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "door",
+        "before": "Who is at the door? Keys lost again. No idea if the door is shut.",
+        "after": "See, speak and unlock from anywhere. Know the moment a door moves."
+      }
+    },
+    {
+      "slug": "cctv-networking",
+      "name": "CCTV & Networking",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 23,
+      "published": true,
+      "tagline": "Monitor Your Property From Anywhere",
+      "whatIs": "Cameras and network equipment to watch your property live or play back recordings.",
+      "history": "CCTV began with analogue cameras and tape. IP cameras now stream to your phone.",
+      "textConfirmed": false,
+      "features": [
+        "HD Camera Coverage",
+        "Remote Viewing",
+        "Cloud Support",
+        "Clear Night Vision"
+      ],
+      "benefits": [
+        "Monitor Your Property From Anywhere",
+        "Reliable Surveillance Coverage",
+        "Better Visibility At Night",
+        "Backup For Recorded Footage"
+      ],
+      "variants": [],
+      "image": "cctv-networking.webp",
+      "glb": null,
+      "model": {
+        "preset": "camera",
+        "color": "#f4f4f2"
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "ceiling",
+        "before": "No one watching while you are away. Trouble found too late.",
+        "after": "Instant alerts reach you, wherever you are."
+      }
+    },
+    {
+      "slug": "intrusion-curtain-sensor",
+      "name": "Intrusion Curtain Sensor",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 24,
+      "published": true,
+      "tagline": "Detect Threats Early Before They Happen",
+      "whatIs": "A curtain-beam sensor that detects anyone crossing a protected door or window line.",
+      "history": "Intrusion alarms began with wired contacts. Wireless sensors and a central hub made them easier to fit.",
+      "textConfirmed": false,
+      "features": [
+        "Cellular And Battery Backup",
+        "Instant Alerts In Under 2 Seconds",
+        "One Central Monitoring Hub",
+        "Smart Object Recognition"
+      ],
+      "benefits": [
+        "Detect Threats Early Before They Happen",
+        "Fast Intrusion Response",
+        "Enhanced Protection",
+        "Reduce False Alarms"
+      ],
+      "variants": [],
+      "image": "intrusion-curtain-sensor.webp",
+      "glb": null,
+      "model": {
+        "preset": "box",
+        "w": 0.45,
+        "h": 1.6,
+        "d": 0.4,
+        "color": "#1d1d22",
+        "leds": 1
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "window",
+        "before": "No one watching while you are away. Trouble found too late.",
+        "after": "Instant alerts reach you, wherever you are."
+      }
+    },
+    {
+      "slug": "panic-button",
+      "name": "Panic Button",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 25,
+      "published": true,
+      "tagline": "Instant Emergency Response",
+      "whatIs": "A button that sends an instant alert for help.",
+      "history": "Panic alarms began in banks and shops. They now protect homes and offices too.",
+      "textConfirmed": false,
+      "features": [
+        "Connected To Central Monitoring",
+        "One-Press Or Double-Press Instant Alert",
+        "Custom Actions",
+        "Exact Zone Location"
+      ],
+      "benefits": [
+        "Instant Emergency Response",
+        "Faster Coordination",
+        "Help Reaches The Right Place Quickly",
+        "Better Safety For All Users"
+      ],
+      "variants": [],
+      "image": "panic-button.webp",
+      "glb": null,
+      "model": {
+        "preset": "button",
+        "color": "#f4f4f2"
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "wall",
+        "before": "No one watching while you are away. Trouble found too late.",
+        "after": "Instant alerts reach you, wherever you are."
+      }
+    },
+    {
+      "slug": "key-fob",
+      "name": "Key Fob",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 26,
+      "published": true,
+      "tagline": "Long Battery Life",
+      "whatIs": "A small wireless remote to arm and disarm your alarm.",
+      "history": "Alarm systems once relied on wall keypads. Key fobs put that control on your key ring.",
+      "textConfirmed": false,
+      "features": [
+        "Five Marked Buttons",
+        "200m Working Range",
+        "Two-Way Wireless Transmission (868 MHz)",
+        "Bi-Directional Communication"
+      ],
+      "benefits": [
+        "Long Battery Life",
+        "Remote Quick Arm/Disarm Control",
+        "Call For Help Without Touching Phone",
+        "Easy Remote Access"
+      ],
+      "variants": [],
+      "image": "key-fob.webp",
+      "glb": null,
+      "model": {
+        "preset": "handheld",
+        "color": "#f4f4f2",
+        "buttons": 5
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "table",
+        "before": "No one watching while you are away. Trouble found too late.",
+        "after": "Instant alerts reach you, wherever you are."
+      }
+    },
+    {
+      "slug": "motion-detector-sensor",
+      "name": "Motion Detector Sensor",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 27,
+      "published": true,
+      "tagline": "Suitable For Indoor Protection Zones",
+      "whatIs": "A security sensor that detects movement inside a protected zone.",
+      "history": "Passive infrared detectors have guarded rooms for decades. Pet-immune designs help reduce false alarms.",
+      "textConfirmed": false,
+      "features": [
+        "7.5° Beam, 10m Range",
+        "Ignores Pets Up To 15kg",
+        "Front Battery Access",
+        "Shock Sensor"
+      ],
+      "benefits": [
+        "Suitable For Indoor Protection Zones",
+        "Detects Movement Along Exact Line",
+        "Easy Battery Replacement",
+        "Low-Maintenance Operation"
+      ],
+      "variants": [],
+      "image": "motion-detector-sensor.webp",
+      "glb": null,
+      "model": {
+        "preset": "box",
+        "w": 0.8,
+        "h": 1.2,
+        "d": 0.6,
+        "color": "#f4f4f2",
+        "leds": 0
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "corner",
+        "before": "No one watching while you are away. Trouble found too late.",
+        "after": "Instant alerts reach you, wherever you are."
+      }
+    },
+    {
+      "slug": "buzzer-hooter",
+      "name": "Buzzer (Hooter)",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 28,
+      "published": true,
+      "tagline": "Everyone Is Alerted Instantly",
+      "whatIs": "A loud siren that warns everyone when the alarm goes off.",
+      "history": "Alarm bells came first. Electronic sirens are louder and can sync across zones.",
+      "textConfirmed": false,
+      "features": [
+        "One System, Every Alarm",
+        "Loud Alert Sound",
+        "Remote App Control",
+        "Synced Across Zones"
+      ],
+      "benefits": [
+        "Everyone Is Alerted Instantly",
+        "Clear Evacuation Warning",
+        "Strong Alarm Visibility",
+        "Better Compliance Support"
+      ],
+      "variants": [],
+      "image": "buzzer-hooter.webp",
+      "glb": null,
+      "model": {
+        "preset": "siren",
+        "color": "#1d1d22"
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "wall",
+        "before": "No one watching while you are away. Trouble found too late.",
+        "after": "Instant alerts reach you, wherever you are."
+      }
+    },
+    {
+      "slug": "shutter-sensor",
+      "name": "Shutter Sensor",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 29,
+      "published": true,
+      "tagline": "Know Status Instantly",
+      "whatIs": "A sensor that tells you if a rolling shutter is open or closed.",
+      "history": "Shops long relied on padlocks alone. Shutter sensors add an alert when a shutter moves.",
+      "textConfirmed": false,
+      "features": [
+        "Open/Close Detection",
+        "Shock-Proof Build",
+        "Remote App Control",
+        "500m Wireless Range"
+      ],
+      "benefits": [
+        "Know Status Instantly",
+        "Works Well On Gates And Garages",
+        "Easy To Deploy & Scale",
+        "Track Shutter Movement Accurately"
+      ],
+      "variants": [],
+      "image": "shutter-sensor.webp",
+      "glb": null,
+      "model": {
+        "preset": "contact",
+        "color": "#b9bcc2"
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "door",
+        "before": "No one watching while you are away. Trouble found too late.",
+        "after": "Instant alerts reach you, wherever you are."
+      }
+    },
+    {
+      "slug": "door-contact-sensors",
+      "name": "Door Contact Sensors",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 30,
+      "published": true,
+      "tagline": "Reliable Entry Monitoring",
+      "whatIs": "A two-part magnetic sensor that knows if a door is open or closed.",
+      "history": "Magnetic door contacts are among the oldest alarm sensors. Wireless versions fit without new wiring.",
+      "textConfirmed": false,
+      "features": [
+        "Instant Door Status (Open/Close) Detection",
+        "Works On Aluminium Doors",
+        "500m Wireless Range",
+        "Wired Sensor Add-On"
+      ],
+      "benefits": [
+        "Reliable Entry Monitoring",
+        "Works Where Basic Sensors / CCTV Fail",
+        "Suitable For Different Door Types",
+        "Multiple Use Cases"
+      ],
+      "variants": [],
+      "image": "door-contact-sensors.webp",
+      "glb": null,
+      "model": {
+        "preset": "contact",
+        "color": "#f4f4f2"
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "door",
+        "before": "Who is at the door? Keys lost again. No idea if the door is shut.",
+        "after": "See, speak and unlock from anywhere. Know the moment a door moves."
+      }
+    },
+    {
+      "slug": "boom-barrier-anpr",
+      "name": "Boom Barrier & ANPR",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 31,
+      "published": true,
+      "tagline": "Allow Only Authorized Vehicles",
+      "whatIs": "A barrier arm with a camera that reads number plates and lets known vehicles in.",
+      "history": "Barriers were once raised by a guard with a paper logbook. ANPR cameras now check plates automatically.",
+      "textConfirmed": false,
+      "features": [
+        "Automatic Plate Recognition",
+        "Pre-Registered Visitor Entry",
+        "Built-In Safety Sensors",
+        "Camera Sync"
+      ],
+      "benefits": [
+        "Allow Only Authorized Vehicles",
+        "Smooth Vehicle Movement",
+        "Better Gate Security",
+        "No Manual Logbooks"
+      ],
+      "variants": [],
+      "image": "boom-barrier-anpr.webp",
+      "glb": null,
+      "model": {
+        "preset": "barrier",
+        "color": "#e9ecf2"
+      },
+      "scene": {
+        "room": "outdoor",
+        "spot": "gate",
+        "before": "Stopping the car and pushing the gate by hand.",
+        "after": "The gate opens for you and closes behind you."
+      }
+    },
+    {
+      "slug": "vibration-sensor",
+      "name": "Vibration Sensor",
+      "seoTitle": "",
+      "category": "security-access",
+      "order": 32,
+      "published": true,
+      "tagline": "Catches Break-Ins Early",
+      "whatIs": "A sensor that detects shocks and impact on doors and windows.",
+      "history": "Shock sensors began in commercial security. Wireless versions now fit any home.",
+      "textConfirmed": false,
+      "features": [
+        "Detects Shocks And Impact",
+        "Fits Any Door Or Window",
+        "Triggers Alarm And App",
+        "Wireless, No Rewiring Needed"
+      ],
+      "benefits": [
+        "Catches Break-Ins Early",
+        "One Sensor Works Across Every Vulnerable Point In The House",
+        "Instant Alarm And Alert",
+        "No Walls Touched, Ever"
+      ],
+      "variants": [],
+      "image": "vibration-sensor.webp",
+      "glb": null,
+      "model": {
+        "preset": "puck",
+        "color": "#f4f4f2",
+        "tall": true
+      },
+      "scene": {
+        "room": "entrance",
+        "spot": "window",
+        "before": "Who is at the door? Keys lost again. No idea if the door is shut.",
+        "after": "See, speak and unlock from anywhere. Know the moment a door moves."
+      }
+    },
+    {
+      "slug": "knx-keypads",
+      "name": "KNX Keypads",
+      "seoTitle": "",
+      "category": "wired-automation-knx",
+      "order": 33,
+      "published": true,
+      "tagline": "Right Size For Every Wall",
+      "whatIs": "A wired KNX wall keypad for lights, scenes and more.",
+      "history": "KNX is an open, worldwide standard for home and building control (ISO/IEC 14543-3). Keypads are its wall interface.",
+      "textConfirmed": false,
+      "features": [
+        "2, 4, 6 & 8 Button Plates",
+        "Short Press & Long Press Functions",
+        "Scene Buttons With LED Status",
+        "Custom Icons, & Glass Finishes"
+      ],
+      "benefits": [
+        "Right Size For Every Wall",
+        "One Button, Multiple Actions",
+        "Know Exactly What Is On",
+        "Matches Your Interior"
+      ],
+      "variants": [],
+      "image": "knx-keypads.webp",
+      "glb": null,
+      "model": {
+        "preset": "screen",
+        "color": "#2a2a33",
+        "wide": false,
+        "glow": "#9cc8ff"
+      },
+      "scene": {
+        "room": "living",
+        "spot": "wall",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "knx-actuators",
+      "name": "KNX Actuators",
+      "seoTitle": "",
+      "category": "wired-automation-knx",
+      "order": 34,
+      "published": true,
+      "tagline": "Scales From Flat To Villa",
+      "whatIs": "A DIN-rail module in your electrical panel that switches lights, fans and curtains on KNX commands.",
+      "history": "KNX actuators sit in the panel and do the switching, so the wiring stays tidy and central.",
+      "textConfirmed": false,
+      "features": [
+        "2 To 36 Channel Versions",
+        "Lights, Fans, Shutters & Curtains",
+        "DIN-Rail Panel Mounting",
+        "Manual Override & Status LEDs"
+      ],
+      "benefits": [
+        "Scales From Flat To Villa",
+        "One Unit, Many Loads",
+        "Tidy, Centralised Wiring",
+        "Easy Testing & Service"
+      ],
+      "variants": [],
+      "image": "knx-actuators.webp",
+      "glb": null,
+      "model": {
+        "preset": "rail",
+        "color": "#e9ecf2",
+        "units": 4
+      },
+      "scene": {
+        "room": "living",
+        "spot": "panel",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "dali-dimming-gateway",
+      "name": "DALI Dimming Gateway",
+      "seoTitle": "",
+      "category": "wired-automation-knx",
+      "order": 35,
+      "published": true,
+      "tagline": "Dim Or Tune Any Light",
+      "whatIs": "A gateway that links DALI lighting to KNX, so every light can be dimmed and tuned.",
+      "history": "DALI is an open lighting control standard (IEC 62386). Gateways connect it to the wider KNX system.",
+      "textConfirmed": false,
+      "features": [
+        "Every Light Has Individual Control",
+        "Warm, Natural & Cool White Tuning",
+        "Presence-Based Dimming",
+        "Scene & Keypad Control"
+      ],
+      "benefits": [
+        "Dim Or Tune Any Light",
+        "Light That Fits The Moment",
+        "Saves Energy Automatically",
+        "Perfect For Offices & Villas"
+      ],
+      "variants": [],
+      "image": null,
+      "glb": null,
+      "model": {
+        "preset": "rail",
+        "color": "#e9ecf2",
+        "units": 1
+      },
+      "scene": {
+        "room": "living",
+        "spot": "panel",
+        "before": "Walking to every switch. Lights left on in empty rooms. Flat, dull light.",
+        "after": "One touch sets the whole room. Soft, even light, just the way you like it."
+      }
+    },
+    {
+      "slug": "ip-interface-voice",
+      "name": "IP Interface & Voice",
+      "seoTitle": "",
+      "category": "wired-automation-knx",
+      "order": 36,
+      "published": true,
+      "tagline": "Control From Anywhere",
+      "whatIs": "A gateway that connects your KNX system to your network, the mobile app and voice control.",
+      "history": "KNX was first used in wired buildings. IP interfaces brought it to phones and voice assistants.",
+      "textConfirmed": false,
+      "features": [
+        "IP Interface To Mobile App",
+        "One App For Lights, Curtains & Doorbell",
+        "Voice Control Through Gateway",
+        "Branded App Option"
+      ],
+      "benefits": [
+        "Control From Anywhere",
+        "One App, Not Many",
+        "Hands-Free Living",
+        "Your Name On The Experience"
+      ],
+      "variants": [],
+      "image": null,
+      "glb": null,
+      "model": {
+        "preset": "rail",
+        "color": "#e9ecf2",
+        "units": 1
+      },
+      "scene": {
+        "room": "living",
+        "spot": "panel",
+        "before": "A pile of remotes. Getting up to switch every device by hand.",
+        "after": "Your phone or voice runs everything. One place, every device."
+      }
+    },
+    {
+      "slug": "knx-climate-ac-control",
+      "name": "KNX Climate & AC Control",
+      "seoTitle": "",
+      "category": "wired-automation-knx",
+      "order": 37,
+      "published": true,
+      "tagline": "Premium Control",
+      "whatIs": "KNX controls for room ACs and central VRV/VRF systems.",
+      "history": "AC units were once controlled one remote at a time. KNX brings every unit into one schedule.",
+      "textConfirmed": false,
+      "features": [
+        "IR Blaster For Room ACs",
+        "Dedicated VRV/VRF Controller",
+        "Set Temperature Across Many ACs",
+        "Schedule & Scene Integration"
+      ],
+      "benefits": [
+        "Premium Control",
+        "Premium, Full-System Control",
+        "Comfort Everywhere, Once",
+        "Cool Only When Needed"
+      ],
+      "variants": [],
+      "image": null,
+      "glb": null,
+      "model": {
+        "preset": "screen",
+        "color": "#2a2a33",
+        "wide": false,
+        "glow": "#2BB3A6"
+      },
+      "scene": {
+        "room": "bedroom",
+        "spot": "wall",
+        "before": "ACs left running in empty rooms.",
+        "after": "Cool only when needed, set once for every room."
+      }
+    },
+    {
+      "slug": "knx-secure",
+      "name": "KNX Secure",
+      "seoTitle": "",
+      "category": "wired-automation-knx",
+      "order": 38,
+      "published": true,
+      "tagline": "Protected Against Tampering",
+      "whatIs": "KNX Secure encrypts and authenticates messages on your KNX system to stop tampering.",
+      "history": "KNX Secure was added to the KNX standard to protect connected buildings.",
+      "textConfirmed": false,
+      "features": [
+        "End-to-End Security",
+        "Password-Protected File",
+        "Secure IP Connection",
+        "Local Control Without Cloud"
+      ],
+      "benefits": [
+        "Protected Against Tampering",
+        "Only Authorised Engineers Can Change It",
+        "Safe Remote Access",
+        "Fewer Points Of Failure"
+      ],
+      "variants": [],
+      "image": null,
+      "glb": null,
+      "model": {
+        "preset": "rail",
+        "color": "#e9ecf2",
+        "units": 2,
+        "shield": true
+      },
+      "scene": {
+        "room": "utility",
+        "spot": "panel",
+        "before": "An open system anyone on the network could change.",
+        "after": "Protected, authorised control that keeps working locally."
+      }
+    }
+  ],
+  "pages": [
+    {
+      "slug": "wired-vs-wireless",
+      "title": "Wired vs Wireless",
+      "category": "wired-automation-knx",
+      "confirmed": false,
+      "body": "The IOTIQ catalogue lists a Wired vs Wireless comparison. The full comparison will be published here soon.\n\nCall us or visit our Experience Zone to see wired (KNX) and wireless options side by side."
+    },
+    {
+      "slug": "technical-snapshot",
+      "title": "Technical Snapshot",
+      "category": "wired-automation-knx",
+      "confirmed": false,
+      "body": "The IOTIQ catalogue lists a Technical Snapshot for wired automation. The full snapshot will be published here soon.\n\nCall us for technical details on KNX keypads, actuators, gateways and climate control."
+    },
+    {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "legal": true,
+      "confirmed": false,
+      "body": "This Privacy Policy explains how IOTIQ, a sub-brand of ACS Technologies Limited (\"we\"), handles personal data on this website. It is written to align with India's Digital Personal Data Protection Act, 2023 (DPDP Act) and the Information Technology Act, 2000 and its rules.\n\n## What we collect\nThis website does not collect personal data. It has no forms, no login, no cookies and no tracking or analytics scripts.\n\n## Cookies and tracking\nWe set no cookies and run no trackers, so no cookie banner is needed. If we ever add analytics, we will ask for your consent first and update this policy.\n\n## Server logs\nOur hosting and security providers may keep short-lived technical logs (such as IP address and request time) to keep the site secure and available. These are used only for security and are not used to profile you.\n\n## When you contact us\nIf you call us or visit our Experience Zone, any details you share are used only to answer your request, under the DPDP Act.\n\n## Your rights\nUnder the DPDP Act you may ask to access, correct or erase your personal data, and you may raise a grievance. Contact us using the details on our Contact page.\n\n## Changes\nWe may update this policy. The latest version is always on this page."
+    },
+    {
+      "slug": "terms",
+      "title": "Terms & Conditions",
+      "legal": true,
+      "confirmed": false,
+      "body": "By using this website you agree to these terms.\n\n## Use of this website\nThis website is a product catalogue for information only. It is not an offer to sell. Products, availability and specifications are confirmed only in a written quotation from IOTIQ.\n\n## Accuracy\nWe work to keep content accurate, but it may change without notice. See our Disclaimer.\n\n## Intellectual property\nSite content, design and the IOTIQ name and marks belong to ACS Technologies Limited unless stated otherwise. See our Copyright notice.\n\n## Links\nLinks to other websites are provided for convenience. We are not responsible for their content.\n\n## Governing law\nThese terms are governed by the laws of India. Courts in Hyderabad, Telangana have jurisdiction."
+    },
+    {
+      "slug": "disclaimer",
+      "title": "Disclaimer",
+      "legal": true,
+      "confirmed": false,
+      "body": "Specifications, features and images may change without notice.\n\nIllustrations, 3D models and before-and-after scenes are indicative only. They show the idea of a product, not its exact look, size or performance.\n\nThird-party trademarks, brand names and logos that may appear belong to their respective owners. Their use does not imply endorsement.\n\nPlease contact IOTIQ to confirm details before you buy."
+    },
+    {
+      "slug": "copyright",
+      "title": "Copyright",
+      "legal": true,
+      "confirmed": false,
+      "body": "© ACS Technologies Limited. All rights reserved.\n\nIOTIQ is a sub-brand of ACS Technologies Limited. The text, pixel art, 3D models and design of this website may not be copied or reused without written permission.\n\nThird-party trademarks belong to their respective owners."
+    }
+  ]
+}
